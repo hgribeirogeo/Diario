@@ -151,6 +151,17 @@
   .ch-msg { margin-top: 10px; font-weight: 700; }
   .ch-tempo { margin: 8px 0 2px; font-size: .9rem; color: var(--soft); }
   .ch-instr { margin-top: 10px; font-weight: 700; font-size: .95rem; }
+  .links h3 { margin-top: 0; }
+  .lk-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  .lk { display: flex; align-items: center; gap: 12px; padding: 12px 14px; min-height: 64px; border: 1px solid var(--line); border-radius: 12px;
+        background: var(--field); color: var(--ink); text-decoration: none; transition: border-color .15s, transform .15s; }
+  .lk:hover, .lk:focus-visible { border-color: var(--blue); transform: translateY(-1px); }
+  .lk:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .lk svg { width: 44px; height: 44px; flex-shrink: 0; }
+  .lk-txt { flex: 1; min-width: 0; line-height: 1.3; }
+  .lk-txt b { display: block; font-size: .98rem; }
+  .lk-txt small { display: block; color: var(--soft); font-size: .8rem; }
+  .lk-seta { font-size: 1.6rem; color: var(--soft); line-height: 1; }
   .saud { font-size: 1.15rem; font-weight: 700; color: var(--blue); margin-bottom: 2px; }
   .alertas { margin-top: 12px; border: 1px solid var(--bad); border-left-width: 4px; border-radius: 10px; padding: 10px 12px; background: var(--field); }
   .al-tit { font-weight: 700; color: var(--bad); margin-bottom: 4px; }
@@ -246,6 +257,8 @@
       <p><b>Avaliação não entregue vale zero.</b> Por isso a média parcial sobe à medida que as notas são lançadas.</p>
     </div>
 
+    <div id="links-uteis"></div>
+
     <div class="foot">
       <span id="upd"></span>
       <button class="ghost" id="sair" type="button">Sair</button>
@@ -327,6 +340,7 @@
       } catch (e) { erro(falha); return; }
       mostrar(dados, arq.atualizado, cod);
       _cred = { mat, cod }; _chamURL = arq.chamada || null;
+      _renderLinks(arq.links, dados);
       _renderChamada(dados);
       try {
         if ($('lembrar').checked) localStorage.setItem('portal_cred', JSON.stringify({ m: mat, c: cod }));
@@ -636,7 +650,30 @@
     btn.disabled = false; btn.textContent = 'Registrar presença';
   }
 
+  // ── Acesso rápido (v2.7): SIGAA, Classroom e WhatsApp do professor; só links http(s) ──
+  const _ICONES = {"sigaa": '<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#1F5FAE"/><path d="M24 13 8 20.5 24 28l16-7.5z" fill="#fff"/><path d="M15 24.5v6.2c0 2.5 4 4.8 9 4.8s9-2.3 9-4.8v-6.2L24 29z" fill="#fff" opacity=".85"/><path d="M38 21.5v8.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="38" cy="31.5" r="2" fill="#fff"/></svg>', "classroom": '<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#0E8A7E"/><path d="M24 16.5c-3.6-2.6-8.4-3.3-13-2.4v19.4c4.6-.9 9.4-.2 13 2.4 3.6-2.6 8.4-3.3 13-2.4V14.1c-4.6-.9-9.4-.2-13 2.4z" fill="#fff"/><path d="M24 16.5v19.4" stroke="#0E8A7E" stroke-width="1.8"/><path d="M14.5 20.5c2.5-.3 4.8.1 6.5 1M14.5 25c2.5-.3 4.8.1 6.5 1M27 21.5c1.7-.9 4-1.3 6.5-1M27 26c1.7-.9 4-1.3 6.5-1" stroke="#0E8A7E" stroke-width="1.5" stroke-linecap="round"/></svg>', "whatsapp": '<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#1C9B4E"/><path d="M13 14.5h22a3.5 3.5 0 0 1 3.5 3.5v11a3.5 3.5 0 0 1-3.5 3.5H22l-6.5 5.5v-5.5H13A3.5 3.5 0 0 1 9.5 29V18a3.5 3.5 0 0 1 3.5-3.5z" fill="#fff"/><circle cx="17.5" cy="23.5" r="2.1" fill="#1C9B4E"/><circle cx="24" cy="23.5" r="2.1" fill="#1C9B4E"/><circle cx="30.5" cy="23.5" r="2.1" fill="#1C9B4E"/></svg>'};
+  const _LINKS = [
+    ['sigaa', 'SIGAA', 'Login UFG: notas oficiais e frequência'],
+    ['classroom', 'Google Classroom', 'Materiais, avisos e entregas da disciplina'],
+    ['whatsapp', 'WhatsApp do professor', 'Dúvidas rápidas e avisos'],
+  ];
+  function _renderLinks(lk, dados) {
+    const box = $('links-uteis'); if (!box) return;
+    const ok = u => { try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : null; } catch (e) { return null; } };
+    // Classroom: a sala da turma de cada disciplina do aluno (publicações antigas: link único)
+    const salas = ((dados && dados.disciplinas) || []).filter(x => ok(x.classroom))
+      .map(x => ['classroom', 'Google Classroom', String(x.disciplina).split(' · ')[0] + ` · turma ${x.turma}`, ok(x.classroom)]);
+    const itens = [];
+    _LINKS.forEach(([k, t, s]) => {
+      if (k === 'classroom') { if (salas.length) itens.push(...salas); else if (lk && ok(lk.classroom)) itens.push([k, t, s, ok(lk.classroom)]); }
+      else if (lk && ok(lk[k])) itens.push([k, t, s, ok(lk[k])]);
+    });
+    box.innerHTML = itens.length ? `<div class="panel links"><h3>Acesso rápido</h3><div class="lk-grid">${itens.map(([k, t, s, u]) =>
+      `<a class="lk lk-${k}" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${_ICONES[k]}<span class="lk-txt"><b>${esc(t)}</b><small>${esc(s)}</small></span><span class="lk-seta" aria-hidden="true">›</span></a>`).join('')}</div></div>` : '';
+  }
+
   function sair() {
+    if ($('links-uteis')) $('links-uteis').innerHTML = '';
     $('saud').hidden = true; $('saud').textContent = '';
     try { localStorage.removeItem('portal_cred'); } catch (e) {}
     $('lembrar').checked = false;

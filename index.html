@@ -1225,6 +1225,23 @@ function resp(o) {
     <div id="versoes-lista" style="margin-top:10px"></div>
   </div>
   <div class="card">
+    <div class="card-title">Links no Portal do Aluno</div>
+    <p style="font-size:.8rem;color:var(--muted);line-height:1.6;margin-bottom:10px">Botões que aparecem no fim do portal. Deixe um campo em branco para esconder o botão. Depois de salvar, publique o portal.</p>
+    <div style="display:grid;gap:10px">
+      <label style="font-size:.78rem;color:var(--muted)">SIGAA (login UFG)<input type="text" id="lnk-sigaa" inputmode="url" autocomplete="off" style="width:100%;margin-top:4px"></label>
+      <div style="border:1px solid var(--border);border-radius:8px;padding:10px 12px;display:grid;gap:8px">
+        <div style="font-size:.78rem;color:var(--text)"><b>Sala do Classroom de cada turma</b> — <span id="lnk-classroom-ctx"></span>
+          <span style="color:var(--muted)">(cada aluno vê só a sala da própria turma)</span></div>
+        <div id="lnk-classroom-turmas" style="display:grid;gap:8px"></div>
+      </div>
+      <label style="font-size:.78rem;color:var(--muted)">WhatsApp do professor<input type="text" id="lnk-whatsapp" inputmode="url" autocomplete="off" style="width:100%;margin-top:4px"></label>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+      <button class="btn btn-primary btn-sm" onclick="salvarLinksPortal()">Salvar links</button>
+      <button class="btn btn-ghost btn-sm" onclick="restaurarLinksPortal()">Restaurar SIGAA e WhatsApp</button>
+    </div>
+  </div>
+  <div class="card">
     <div class="card-title">Aplicativo e aparência</div>
     <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
       <button class="btn btn-primary btn-sm" onclick="instalarApp()">Instalar aplicativo</button>
@@ -3171,6 +3188,62 @@ async function _derivarChave(mat, cod, saltHex, iter){
     base, { name:'AES-GCM', length:256 }, false, ['encrypt']);
 }
 
+// Links do fim do Portal do Aluno (v2.7): só endereços http(s) são publicados
+const LINKS_PADRAO = {
+  sigaa:     'https://sso.ufg.br/cas/login?service=https://cerberus.api.ufg.br/portal/cas/login',
+  classroom: 'https://classroom.google.com/u/2/c/ODcyMzQ1NjQ1NzAy',
+  whatsapp:  'https://wa.link/by4swr',
+};
+function _urlLink(v) {
+  let s = String(v || '').trim();
+  if (!s) return '';
+  if (!/^[a-z][a-z0-9+.-]*:/i.test(s)) s = 'https://' + s.replace(/^\/+/, '');   // "wa.link/x" → "https://wa.link/x"
+  try { const u = new URL(s); return /^https?:$/.test(u.protocol) && u.hostname.includes('.') ? u.href : null; } catch (e) { return null; }
+}
+// SIGAA e WhatsApp valem para todos (arquivo público); o Classroom é de cada turma e vai cifrado no registro do aluno
+function _linksPortal() {
+  const l = (state.portal && state.portal.links) || LINKS_PADRAO, out = {};
+  ['sigaa', 'whatsapp'].forEach(k => { const u = _urlLink(l[k]); if (u) out[k] = u; });
+  return out;
+}
+// Sala do Classroom de uma turma. A EEC0274 2026.2 começa com a sala já informada; as demais, em branco.
+function classroomDe(discId, sk, tid) {
+  const m = state.dados?.[discId]?.[sk]?.classroom;
+  if (m && Object.prototype.hasOwnProperty.call(m, tid)) return _urlLink(m[tid]) || '';
+  return discId === 'EEC0274_Civil' && sk === '2026_2' ? LINKS_PADRAO.classroom : '';
+}
+function renderLinksConfig() {
+  const l = (state.portal && state.portal.links) || LINKS_PADRAO;
+  ['sigaa', 'whatsapp'].forEach(k => { const el = document.getElementById('lnk-' + k); if (el && document.activeElement !== el) el.value = l[k] || ''; });
+  const box = document.getElementById('lnk-classroom-turmas'); if (!box) return;
+  const d = _disc(ctx.discId), turmas = Object.keys(ctxTurmas());
+  document.getElementById('lnk-classroom-ctx').textContent = `${d.codigo || ''} · ${ctx.ano}.${ctx.semestre}`;
+  box.innerHTML = turmas.length ? turmas.map(t => `<label style="font-size:.78rem;color:var(--muted)">Google Classroom — turma ${t}
+      <input type="text" class="lnk-cr" data-t="${t}" inputmode="url" autocomplete="off" placeholder="em branco: sem botão do Classroom para esta turma"
+        value="${_esc(classroomDe(ctx.discId, semKey(), t))}" style="width:100%;margin-top:4px"></label>`).join('')
+    : '<span style="font-size:.78rem;color:var(--muted)">Cadastre as turmas desta disciplina para informar a sala do Classroom de cada uma.</span>';
+}
+function salvarLinksPortal() {
+  const novo = {}, ruins = [], cr = {};
+  [['sigaa', 'SIGAA'], ['whatsapp', 'WhatsApp']].forEach(([k, nome]) => {
+    const u = _urlLink(document.getElementById('lnk-' + k).value);
+    if (u === null) ruins.push(nome); else novo[k] = u;
+  });
+  document.querySelectorAll('#lnk-classroom-turmas .lnk-cr').forEach(inp => {
+    const u = _urlLink(inp.value);
+    if (u === null) ruins.push('Classroom da turma ' + inp.dataset.t); else cr[inp.dataset.t] = u;
+  });
+  if (ruins.length) { ui.avisar(`Endereço inválido em: ${ruins.join(', ')}. Use um link começando com https:// (ou deixe o campo em branco para esconder o botão).`, { titulo: 'Links do portal' }); return; }
+  portalCfg().links = novo;
+  if (document.querySelector('#lnk-classroom-turmas .lnk-cr')) ctxData().classroom = cr;
+  saveAll(); renderLinksConfig();
+  toast('Links salvos. Publique o portal para os alunos verem.');
+}
+function restaurarLinksPortal() {
+  portalCfg().links = { sigaa: LINKS_PADRAO.sigaa, whatsapp: LINKS_PADRAO.whatsapp };
+  saveAll(); renderLinksConfig(); toast('SIGAA e WhatsApp voltaram ao padrão. Publique o portal para os alunos verem.');
+}
+
 function portalCfg(){
   if (!state.portal) state.portal = {};
   const p = state.portal;
@@ -3227,6 +3300,7 @@ function _registrosContexto(discId, sk){
         aviso: dados.aviso && dados.aviso.texto ? { texto: dados.aviso.texto, em: dados.aviso.em } : null,
         datas: dados.datas || {}, pesos: pesosEsquema(discId),
         hAula: +disc.hAula || null,
+        classroom: classroomDe(discId, sk, tid) || null,
         primeiroNome: (() => { const p = String(a.nome || '').trim().split(/\s+/)[0] || ''; return p.charAt(0) + p.slice(1).toLowerCase(); })(),
         lancadas: esquemaDe(discId).campos.map(cp => cp.k).filter(k => (t.alunos || []).some(x => preenchido(((dados.notas || {})[x.matricula] || {})[k]))),
         hist: (() => {    // histórico: SIGAA por data + registro da prática pelo QR
@@ -3281,7 +3355,7 @@ async function publicarPortal(incluir, opts = {}){
       entradas[id] = { iv: _b64(iv), ct: _b64(ct) };
     }
     const arquivo = { v:1, alg:'PBKDF2-SHA256 + AES-256-GCM', iter:PORTAL_ITER, salt:p.salt,
-                      atualizado:new Date().toISOString(), entradas, chamada: _chamadaURL() || null };
+                      atualizado:new Date().toISOString(), entradas, chamada: _chamadaURL() || null, links: _linksPortal() };
 
     log.textContent = '☁ Enviando ao Gist do portal...';
     const headers = { Authorization: `token ${token}`, 'Content-Type': 'application/json' };
@@ -3910,7 +3984,7 @@ function impressaoPortal(discId, sk) {
   const p = portalCfg();
   const regs = _registrosContexto(discId, sk).map(r => [r.matricula, r.registro, p.codigos[r.matricula] || '']);
   regs.sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
-  return _hashStr(JSON.stringify(regs));
+  return _hashStr(JSON.stringify([regs, _linksPortal()]));   // trocar um link também deixa o portal desatualizado
 }
 // 'nao' = não publicada · 'ok' = em dia · 'mudou' = alterada após publicar · 'antiga' = publicada por versão sem controle
 function estadoPortal(discId = ctx.discId, sk = semKey()) {
@@ -4656,7 +4730,7 @@ function switchTab(name, btn) {
   if (name === 'analytics') renderAnalytics();
   if (name === 'portal')    renderPortal();
   renderAvisoPortal();
-  if (name === 'config')    { renderConfig(); renderInstalacao(); _aplicarTemaMeta(); renderAvisoToken(); }
+  if (name === 'config')    { renderConfig(); renderInstalacao(); _aplicarTemaMeta(); renderAvisoToken(); renderLinksConfig(); }
   if (name === 'importar')  renderAlunosMgr();
 }
 
