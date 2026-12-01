@@ -167,14 +167,86 @@
   .al-tit { font-weight: 700; color: var(--bad); margin-bottom: 4px; }
   .alertas ul { margin: 0 0 0 18px; font-size: .9rem; } .alertas li + li { margin-top: 6px; }
   .cal li.atraso span:last-child { color: var(--bad); font-weight: 700; }
-  .bv { border: 2px solid var(--blue); margin-top: 12px; }
-  .bv h2 { font-size: 1.2rem; line-height: 1.3; }
-  .bv-sec { margin-top: 16px; }
-  .bv-sec h3 { font-size: .95rem; margin-bottom: 6px; }
-  .bv-btn { margin-top: 4px; }
-  .bv-passos, .bv-tour { margin: 0 0 0 20px; font-size: .92rem; }
-  .bv-passos li + li, .bv-tour li + li { margin-top: 4px; }
-  .bv-ok { color: var(--ok); font-weight: 700; font-size: .92rem; }
+  /* ══ v3.2: primeira tela no celular (instalar) ══ */
+  body.gate-on #top-login { display: none; }
+  .gate { min-height: calc(100vh - 96px); min-height: calc(100dvh - 96px); display: flex; flex-direction: column; justify-content: center;
+          text-align: center; padding: 12px 2px 24px; }
+  .gate[hidden] { display: none !important; }
+  .g-ico { width: 92px; height: 92px; border-radius: 24px; margin: 0 auto 22px; display: block; box-shadow: 0 8px 24px #1f5fae38; }
+  .gate h1 { font-size: 1.8rem; line-height: 1.2; }
+  .g-sub { color: var(--soft); margin-top: 8px; font-size: 1.02rem; }
+  .btn-inst { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; margin-top: 34px; padding: 20px 18px; min-height: 80px;
+              font: inherit; font-size: 1.35rem; font-weight: 700; color: #fff; background: var(--blue); border: 0; border-radius: 20px; cursor: pointer;
+              box-shadow: 0 10px 28px #1f5fae47; -webkit-tap-highlight-color: transparent; }
+  .btn-inst svg { width: 32px; height: 32px; flex-shrink: 0; }
+  .btn-inst:active { transform: scale(.98); }
+  .btn-inst[hidden] { display: none !important; }
+  .g-dica { margin-top: 14px; font-size: 1.02rem; color: var(--soft); }
+  .g-passos { text-align: left; margin-top: 22px; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; font-size: .95rem; }
+  .g-passos ol { margin: 8px 0 0 20px; } .g-passos li + li { margin-top: 7px; }
+  .g-passos svg { width: 18px; height: 18px; vertical-align: -3px; }
+  .g-obs { margin-top: 12px; font-size: .85rem; color: var(--soft); }
+  .g-acesso { margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: var(--field); font-size: .92rem; }
+  .g-acesso b { font-variant-numeric: tabular-nums; letter-spacing: .04em; }
+  .g-ok { margin-top: 24px; font-weight: 700; color: var(--ok); font-size: 1.1rem; }
+
+  /* ══ v3.2: painel do Início ══ */
+  .kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; }
+  @media (min-width: 600px) { .kpis { grid-template-columns: repeat(4, 1fr); } }
+  .kpi { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; font: inherit; color: var(--ink); cursor: pointer; min-width: 0;
+         background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; min-height: 94px; }
+  .kpi:hover, .kpi:focus-visible { border-color: var(--blue); }
+  .kpi-k { font-size: .72rem; color: var(--soft); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+  .kpi-v { font-size: 1.65rem; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; }
+  .kpi-s { font-size: .76rem; color: var(--soft); line-height: 1.3; overflow-wrap: anywhere; }
+  .kpi.k-bad { border-color: var(--bad); } .kpi.k-bad .kpi-v { color: var(--bad); }
+  .kpi.k-pend .kpi-v { color: var(--pend); }
+  .kpi.k-ok .kpi-v { color: var(--ok); }
+  .tudo-ok { color: var(--ok); font-weight: 700; font-size: .92rem; }
+  .todo { list-style: none; margin: 0; padding: 0; }
+  .todo li { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+  .todo li:first-child { border-top: 0; padding-top: 2px; }
+  .td-dia { flex-shrink: 0; width: 50px; text-align: center; border-radius: 10px; background: var(--field); border: 1.5px solid var(--line); padding: 4px 0; line-height: 1.1; }
+  .td-dia b { display: block; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+  .td-dia span { font-size: .68rem; color: var(--soft); text-transform: uppercase; font-weight: 700; }
+  .td-txt { flex: 1; min-width: 0; font-size: .93rem; line-height: 1.35; font-weight: 700; }
+  .td-txt small { display: block; color: var(--soft); font-size: .8rem; font-weight: 400; }
+  .td-q { flex-shrink: 0; font-size: .82rem; font-weight: 700; color: var(--blue); }
+  .todo li.perto .td-q { color: var(--pend); } .todo li.perto .td-dia { border-color: var(--pend); }
+  .ver-mais { display: block; margin-top: 8px; font: inherit; font-weight: 700; font-size: .88rem; color: var(--blue); background: none; border: 0; cursor: pointer; padding: 6px 0 0; }
+
+  /* ══ v3.2: calendário do mês na Agenda ══ */
+  .calm { padding: 14px 12px 12px; }
+  .calm-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .calm-top h3 { margin: 0; font-size: 1.08rem; }
+  .calm-nav { font: inherit; font-size: 1.4rem; line-height: 1; width: 42px; height: 42px; border-radius: 10px; border: 1.5px solid var(--line);
+              background: var(--paper); color: var(--ink); cursor: pointer; }
+  .calm-nav:hover, .calm-nav:focus-visible { border-color: var(--blue); }
+  .calm-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 10px; }
+  .calm-dow { text-align: center; font-size: .72rem; font-weight: 700; color: var(--soft); padding: 2px 0; }
+  .calm-d { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 3px; min-height: 46px; padding: 6px 0 4px;
+            font: inherit; font-size: .92rem; font-variant-numeric: tabular-nums; color: var(--ink); background: none; border: 1.5px solid transparent; border-radius: 10px; }
+  button.calm-d { cursor: pointer; background: var(--field); font-weight: 700; }
+  button.calm-d:hover { border-color: var(--line); }
+  .calm-d.hoje { border-color: var(--blue); color: var(--blue); font-weight: 700; }
+  .calm-d.sel { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .calm-d.fora { visibility: hidden; }
+  .calm-pts { display: flex; gap: 3px; min-height: 7px; }
+  .calm-pts i, .calm-leg i, .calm-dia li > i { display: inline-block; border-radius: 50%; flex-shrink: 0; }
+  .calm-pts i { width: 7px; height: 7px; }
+  .calm-d.sel .calm-pts i { box-shadow: 0 0 0 1.5px #fff; }
+  .ct-feita { background: var(--ok); } .ct-atraso { background: var(--bad); } .ct-perto { background: var(--pend); }
+  .ct-proxima { background: var(--blue); } .ct-aguardando { background: var(--soft); }
+  .calm-leg { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 12px; font-size: .78rem; color: var(--soft); }
+  .calm-leg span { display: inline-flex; align-items: center; gap: 5px; }
+  .calm-leg i { width: 9px; height: 9px; }
+  .calm-dia { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 10px; }
+  .calm-dia h4 { font-size: .92rem; margin-bottom: 4px; }
+  .calm-dia ul { list-style: none; margin: 0; padding: 0; }
+  .calm-dia li { display: flex; align-items: center; gap: 8px; padding: 6px 0; font-size: .9rem; }
+  .calm-dia li > i { width: 10px; height: 10px; }
+  .cd-st { margin-left: auto; font-size: .82rem; color: var(--soft); text-align: right; }
+  .cd-st.feita { color: var(--ok); font-weight: 700; } .cd-st.atraso { color: var(--bad); font-weight: 700; } .cd-st.perto { color: var(--pend); font-weight: 700; }
   .jornada { display: flex; gap: 12px; align-items: center; margin-top: 12px; padding: 10px 12px; background: var(--field); border: 1px solid var(--line); border-radius: 12px; }
   .anel { width: 64px; height: 64px; flex-shrink: 0; }
   .anel-txt { font-size: 15px; font-weight: 700; fill: var(--ink); }
@@ -324,6 +396,16 @@
     <p class="note">Abra o portal pelo QR code entregue pelo professor.</p>
   </section>
 
+  <!-- v3.2: no celular, a primeira tela é só esta. O portal abre depois de instalado. -->
+  <section class="gate" id="v-instalar" hidden>
+    <img class="g-ico" src="icon-192.png" alt="" width="92" height="92" onerror="this.hidden=true">
+    <h1 id="g-tit">Boas-vindas!</h1>
+    <p class="g-sub">Este é o seu portal de notas do Prof. Hugo.</p>
+    <button class="btn-inst" type="button" id="btn-instalar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3M10 18.5h4"/></svg>Instalar no celular</button>
+    <p class="g-dica">Instale no celular para ter acesso rápido às atualizações.</p>
+    <div id="g-ajuda" aria-live="polite"></div>
+  </section>
+
   <!-- Login -->
   <section class="panel" id="v-login" hidden>
     <form id="f" autocomplete="off" novalidate>
@@ -352,10 +434,12 @@
     <div id="res">
       <section class="tela" data-tela="inicio" id="tela-inicio">
         <div id="ini-chamada"></div>
-        <div id="ini-boasvindas"></div>
+        <div id="ini-kpis"></div>
+        <div id="ini-aa"></div>
         <div id="ini-novidades"></div>
-        <div id="ini-avisos"></div>
         <div id="ini-alertas"></div>
+        <div id="ini-avisos"></div>
+        <div id="ini-precisa"></div>
         <div id="ini-discs"></div>
         <div id="ini-links"></div>
         <div class="panel instalar" id="instalar-box" hidden></div>
@@ -405,6 +489,10 @@
     if (OWNER && GIST) { localStorage.setItem('portal_u', OWNER); localStorage.setItem('portal_g', GIST); }
     else { OWNER = localStorage.getItem('portal_u'); GIST = localStorage.getItem('portal_g'); }
   } catch (e) {}
+  // v3.2: o app instalado no iPhone não herda o armazenamento do Safari e abre sem parâmetros: usa o portal padrão.
+  // O DiárioProf confere se estes valores batem com o Gist que ele publica.
+  const OWNER_PADRAO = 'hgribeirogeo', GIST_PADRAO = '2a7ebf83228dc1bac2eef07eb55cece6';
+  if (!OWNER || !GIST) { OWNER = OWNER_PADRAO; GIST = GIST_PADRAO; }
   let _doCache = false;
   const PCH = qs.get('p');                 // QR da chamada: disciplina~semestre~turma
   const TOK = qs.get('t'), PASSO = qs.get('s');   // código do QR dinâmico exibido pelo professor
@@ -470,8 +558,7 @@
       _renderLinks(arq.links, dados);
       _renderChamada(dados);
       _renderLembrar();
-      _renderBoasVindas(dados);
-      try {
+      if (!_precisaInstalar()) try {
         if ($('lembrar').checked) localStorage.setItem('portal_cred', JSON.stringify({ m: mat, c: cod }));
         else localStorage.removeItem('portal_cred');
       } catch (e) {}
@@ -538,6 +625,42 @@
       <p class="note">O registro oficial é o do SIGAA${ha ? `; cada aula tem ${ha} h` : ''}. ${pr ? 'A coluna "Prática" mostra o seu registro pelo QR. ' : ''}Se algo não confere, fale com o professor.</p></div>`;
   }
 
+  // ── Calendário do mês (v3.2) ──
+  const _isoLocal = dt => `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+  const _MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+  const _SEMX = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+  const _cal = { itens: [], y: 0, m: 0, sel: null };
+  const _catCal = i => i.tipo === 'proxima' && i.q.n <= 3 ? 'perto' : i.tipo;   // feita, atraso, perto, proxima, aguardando
+  const _stCal = i => i.tipo === 'feita' ? `nota ${n2(i.nota)}` : i.tipo === 'atraso' ? 'atrasada, sem nota' : i.tipo === 'aguardando' ? 'aguardando nota' : i.q.txt;
+  const _ORDEM_CAT = ['atraso', 'perto', 'proxima', 'aguardando', 'feita'];
+  function _renderCal() {
+    const box = $('ag-cal'); if (!box) return;
+    const { y, m } = _cal, off = new Date(y, m, 1).getDay(), nd = new Date(y, m + 1, 0).getDate(), hoje = _isoLocal(new Date());
+    const porDia = {};
+    _cal.itens.forEach(i => { (porDia[i.data] = porDia[i.data] || []).push(i); });
+    let cel = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'].map(d => `<span class="calm-dow" aria-hidden="true">${d}</span>`).join('');
+    for (let i = 0; i < off; i++) cel += '<span class="calm-d fora" aria-hidden="true"></span>';
+    for (let d = 1; d <= nd; d++) {
+      const iso = `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`, its = porDia[iso] || [];
+      const cls = ['calm-d', iso === hoje ? 'hoje' : '', iso === _cal.sel ? 'sel' : ''].filter(Boolean).join(' ');
+      const cats = _ORDEM_CAT.filter(c => its.some(i => _catCal(i) === c));
+      cel += its.length
+        ? `<button type="button" class="${cls}" data-dia="${iso}" aria-pressed="${iso === _cal.sel}" aria-label="${d} de ${_MESES[m]}: ${its.length === 1 ? '1 atividade' : its.length + ' atividades'}">${d}<span class="calm-pts">${cats.slice(0, 3).map(c => `<i class="ct-${c}"></i>`).join('')}</span></button>`
+        : `<span class="${cls}">${d}<span class="calm-pts"></span></span>`;
+    }
+    const sel = _cal.sel && porDia[_cal.sel];
+    const leg = [['feita', 'com nota'], ['proxima', 'próxima'], ['perto', 'em até 3 dias'], ['atraso', 'atrasada'], ['aguardando', 'aguardando nota']];
+    box.innerHTML = `<div class="calm-top"><button class="calm-nav" type="button" data-mes="-1" aria-label="Mês anterior">‹</button>
+        <h3 aria-live="polite">${_MESES[m][0].toUpperCase() + _MESES[m].slice(1)} de ${y}</h3>
+        <button class="calm-nav" type="button" data-mes="1" aria-label="Próximo mês">›</button></div>
+      <div class="calm-grid">${cel}</div>
+      <div class="calm-leg">${leg.map(([c, t]) => `<span><i class="ct-${c}"></i>${t}</span>`).join('')}</div>
+      <div class="calm-dia" id="cal-dia">${sel
+        ? `<h4>${_SEMX[new Date(_cal.sel + 'T12:00:00').getDay()]}, ${_dBR(_cal.sel)}</h4><ul>${sel.map(i =>
+            `<li><i class="ct-${_catCal(i)}"></i><span><span class="tag">${i.sigla}</span> ${esc(i.nome)}</span><span class="cd-st ${_catCal(i)}">${_stCal(i)}</span></li>`).join('')}</ul>`
+        : '<p class="note" style="margin:0">Toque em um dia marcado para ver as atividades.</p>'}</div>`;
+  }
+
   function cell(c, v, novo) {
     return v === null || v === undefined
       ? `<div class="cell empty"><div class="k">${esc(c.nome)}</div><div class="v">não entregue</div></div>`
@@ -573,11 +696,17 @@
   document.addEventListener('click', e => {
     const tab = e.target.closest && e.target.closest('.tab'); if (tab) { irPara(tab.dataset.tela); return; }
     const ir = e.target.closest && e.target.closest('[data-ir]'); if (ir) { irPara(ir.dataset.ir, { disc: ir.dataset.i !== undefined ? +ir.dataset.i : undefined }); return; }
-    const ch = e.target.closest && e.target.closest('.chip'); if (ch) _selDisc(+ch.dataset.sel);
+    const ch = e.target.closest && e.target.closest('.chip'); if (ch) { _selDisc(+ch.dataset.sel); return; }
+    const mes = e.target.closest && e.target.closest('[data-mes]');
+    if (mes) { const dt = new Date(_cal.y, _cal.m + +mes.dataset.mes, 1); _cal.y = dt.getFullYear(); _cal.m = dt.getMonth(); _cal.sel = null; _renderCal(); return; }
+    const dia = e.target.closest && e.target.closest('[data-dia]'); if (dia) { _cal.sel = dia.dataset.dia; _renderCal(); return; }
+    const rl = e.target.closest && e.target.closest('[data-rolar]');
+    if (rl) { const alvo = $(rl.dataset.rolar); if (alvo) alvo.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   });
 
   function mostrar(d, atualizado, cod) {
-    const chave = _chaveVisto(d.matricula);
+    if (_precisaInstalar()) { _gNome = (d.disciplinas || []).map(x => x.primeiroNome).find(Boolean) || ''; _renderPortao(); return; }
+    const chave = _chaveVisto(d.matricula), hojeISO = _isoLocal(new Date());
     let visto = null; try { visto = JSON.parse(localStorage.getItem(chave) || 'null'); } catch (e) {}
     const novoVisto = {}, novidades = [], D = [];
     _sims.length = 0;
@@ -594,11 +723,13 @@
 
       // novidades desde a última visita
       const kD = x.disciplina + '|' + x.semestre, pv = visto && visto[kD];
-      const imp = { n: {}, f: fr ? _hh(cod + ':' + fr.faltasH) : '', a: x.aviso ? _hh(cod + ':' + x.aviso.texto) : '' };
+      // aviso temporário: some sozinho depois da data "Exibir até"
+      const aviso = x.aviso && x.aviso.texto && !(x.aviso.ate && x.aviso.ate < hojeISO) ? x.aviso : null;
+      const imp = { n: {}, f: fr ? _hh(cod + ':' + fr.faltasH) : '', a: aviso ? _hh(cod + ':' + aviso.texto) : '' };
       campos.forEach(c => { imp.n[c.k] = _hh(cod + ':' + (vazio(c) ? '' : nt[c.k])); });
       novoVisto[kD] = imp;
       const novos = pv ? campos.filter(c => !vazio(c) && (!pv.n || pv.n[c.k] !== imp.n[c.k])).map(c => c.k) : [];
-      const freqNova = !!(pv && fr && pv.f !== imp.f), avisoNovo = !!(pv && x.aviso && pv.a !== imp.a);
+      const freqNova = !!(pv && fr && pv.f !== imp.f), avisoNovo = !!(pv && aviso && pv.a !== imp.a);
       if (novos.length) novidades.push(`${novos.length === 1 ? '1 nota nova' : novos.length + ' notas novas'} em ${sigla}`);
       if (freqNova) novidades.push(`frequência atualizada em ${sigla}`);
       if (avisoNovo) novidades.push(`aviso do professor em ${sigla}`);
@@ -644,15 +775,16 @@
       const blocos = grupos.map(g => `<h3>${esc(g.nome)}</h3>
         <div class="row" style="grid-template-columns:repeat(${Math.min(g.itens.length, 4)},1fr)">${g.itens.map(c => cell(c, nt[c.k], novos.includes(c.k))).join('')}</div>`).join('');
 
-      const avisoProf = x.aviso ? `<div class="aviso-prof">${avisoNovo ? '<span class="novo">novo</span>' : ''}<b>Aviso do professor · ${sigla}</b>
-        <span class="aviso-data">${new Date(x.aviso.em).toLocaleDateString('pt-BR')}</span><div class="aviso-txt">${esc(x.aviso.texto)}</div></div>` : '';
+      const avisoProf = aviso ? `<div class="aviso-prof">${avisoNovo ? '<span class="novo">novo</span>' : ''}<b>Aviso do professor · ${sigla}</b>
+        <span class="aviso-data">${new Date(aviso.em).toLocaleDateString('pt-BR')}</span><div class="aviso-txt">${esc(aviso.texto)}</div></div>` : '';
 
-      // itens da agenda: avaliações ainda sem nota
-      const agenda = campos.filter(vazio).map(c => {
-        if (!datas[c.k]) return { sigla, nome: c.nome, data: null, tipo: 'semdata' };
+      // itens da agenda: avaliações sem nota e, com data, as já avaliadas (aparecem no calendário)
+      const agenda = campos.map(c => {
+        if (!vazio(c)) return datas[c.k] ? { sigla, idx, nome: c.nome, data: datas[c.k], q: _quando(datas[c.k]), tipo: 'feita', nota: nt[c.k] } : null;
+        if (!datas[c.k]) return { sigla, idx, nome: c.nome, data: null, tipo: 'semdata' };
         const q = _quando(datas[c.k]), passou = q.n < 0;
-        return { sigla, nome: c.nome, data: datas[c.k], q, tipo: passou ? (lanc.includes(c.k) ? 'atraso' : 'aguardando') : 'proxima' };
-      });
+        return { sigla, idx, nome: c.nome, data: datas[c.k], q, tipo: passou ? (lanc.includes(c.k) ? 'atraso' : 'aguardando') : 'proxima' };
+      }).filter(Boolean);
 
       // Sua jornada: progresso nas avaliações e na presença, e o próximo passo concreto
       const pendentes = campos.filter(vazio), feitas = x.entregas || 0;
@@ -691,7 +823,7 @@
       const caixaAlerta = arr => arr.length ? `<div class="alertas" role="alert"><div class="al-tit">⚠ Alertas</div><ul>${arr.map(a => `<li>${a}</li>`).join('')}</ul></div>` : '';
       const cab = `<h2>${esc(x.disciplina)}</h2><div class="meta">Semestre ${esc(x.semestre)}, turma ${esc(x.turma)}</div><div class="sit"><span class="badge ${cls}">${txt}</span></div>`;
 
-      D.push({ idx, sigla, nomeD, x, cls, txt, novos, freqNova, avisoNovo, avisoProf, alertasNota, alertasFreq, agenda,
+      D.push({ idx, sigla, nomeD, x, cls, txt, novos, freqNova, avisoNovo, avisoProf, alertasNota, alertasFreq, agenda, pres, corF, feitas, total,
         card: `<article class="panel dcard">
           <div class="dc-top"><div class="dc-id"><span class="dc-sigla">${sigla} · turma ${esc(x.turma)}</span><h2>${nomeD}</h2></div><span class="badge ${cls}">${txt}</span></div>
           <div class="dc-stats">
@@ -721,11 +853,44 @@
       });
     });
 
-    // ── Início ──
-    const alertasTodos = D.flatMap(p => [...p.alertasNota, ...p.alertasFreq].map(a => (D.length > 1 ? `<span class="tag">${p.sigla}</span> ` : '') + a));
-    $('ini-novidades').innerHTML = novidades.length ? `<div class="panel novidades"><b>Novidades desde sua última visita:</b> ${novidades.join(' · ')}.</div>` : '';
-    $('ini-avisos').innerHTML = D.map(p => p.avisoProf).filter(Boolean).map(a => `<div class="panel pa">${a}</div>`).join('');
+    // itens da agenda de todas as disciplinas
+    const itens = D.flatMap(p => p.agenda), porData = (a, b) => a.data < b.data ? -1 : a.data > b.data ? 1 : 0;
+    const atr = itens.filter(i => i.tipo === 'atraso').sort(porData), prx = itens.filter(i => i.tipo === 'proxima').sort(porData);
+    const agu = itens.filter(i => i.tipo === 'aguardando').sort(porData), sd = itens.filter(i => i.tipo === 'semdata');
+    const tg = p => D.length > 1 ? `<span class="tag">${p.sigla}</span> ` : '';
+
+    // ── Início: painel ──
+    // Alertas = o que é urgente: entrega atrasada, frequência e prazo em até 3 dias
+    const alertasPrazo = prx.filter(i => i.q.n <= 3).map(i => `${D.length > 1 ? `<span class="tag">${i.sigla}</span> ` : ''}<b>${esc(i.nome)}</b>: entrega ${i.q.n === 0 ? '<b>hoje</b>' : i.q.n === 1 ? '<b>amanhã</b>' : `em ${i.q.n} dias`} (${_dBR(i.data)}).`);
+    const alertasTodos = [...D.flatMap(p => [...p.alertasNota, ...p.alertasFreq].map(a => tg(p) + a)), ...alertasPrazo];
+    const avisosAtivos = D.map(p => p.avisoProf).filter(Boolean);
+    // indicadores
+    const somaFeitas = D.reduce((a, p) => a + p.feitas, 0), somaTotal = D.reduce((a, p) => a + p.total, 0);
+    const pr0 = prx[0], comFreq = D.filter(p => p.pres !== null), piorF = comFreq.sort((a, b) => a.pres - b.pres)[0];
+    const kpi = (cls, alvo, k, v, sub) => `<button class="kpi ${cls}" type="button" ${alvo}><span class="kpi-k">${k}</span><span class="kpi-v">${v}</span><span class="kpi-s">${sub}</span></button>`;
+    $('ini-kpis').innerHTML = D.length ? `<div class="kpis">
+      ${kpi(somaFeitas === somaTotal && somaTotal ? 'k-ok' : '', 'data-ir="notas"', 'Avaliações', `${somaFeitas}/${somaTotal}`, 'com nota lançada')}
+      ${kpi(pr0 && pr0.q.n <= 3 ? 'k-pend' : '', 'data-ir="agenda"', 'Próxima entrega', pr0 ? _dBR(pr0.data) : '—', pr0 ? `${esc(pr0.nome)} · ${pr0.q.txt}` : 'nenhuma com data')}
+      ${kpi(piorF ? (piorF.corF === 'var(--bad)' ? 'k-bad' : piorF.corF === 'var(--pend)' ? 'k-pend' : 'k-ok') : '', `data-ir="presenca"${piorF ? ` data-i="${piorF.idx}"` : ''}`, 'Presença',
+            piorF ? h1(piorF.pres) + '%' : '—', piorF ? `mínimo 75%${D.length > 1 ? ' · ' + piorF.sigla : ''}` : 'ainda não lançada')}
+      ${kpi(alertasTodos.length ? 'k-bad' : 'k-ok', 'data-rolar="ini-aa"', 'Atenção', alertasTodos.length || '✓',
+            alertasTodos.length ? (alertasTodos.length === 1 ? '1 alerta' : `${alertasTodos.length} alertas`) : 'tudo em dia')}
+    </div>` : '';
+    // Avisos e alertas
+    $('ini-aa').innerHTML = `<h2 class="sec">Avisos e alertas</h2>` + (novidades.length || alertasTodos.length || avisosAtivos.length ? ''
+      : '<div class="panel pa"><span class="tudo-ok">✓ Nenhum aviso ou alerta no momento.</span></div>');
+    $('ini-novidades').innerHTML = novidades.length ? `<div class="panel pa novidades"><b>Novidades desde sua última visita:</b> ${novidades.join(' · ')}.</div>` : '';
     $('ini-alertas').innerHTML = alertasTodos.length ? `<div class="panel pa"><div class="alertas" role="alert"><div class="al-tit">⚠ Alertas</div><ul>${alertasTodos.map(a => `<li>${a}</li>`).join('')}</ul></div></div>` : '';
+    $('ini-avisos').innerHTML = avisosAtivos.map(a => `<div class="panel pa">${a}</div>`).join('');
+    // Precisa de você: entregas dos próximos 14 dias
+    const MES3 = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+    const p14 = prx.filter(i => i.q.n <= 14);
+    $('ini-precisa').innerHTML = prx.length ? `<h2 class="sec">Precisa de você</h2><div class="panel pa">` + (p14.length
+      ? `<ul class="todo">${p14.slice(0, 5).map(i => { const [, m, dd] = i.data.split('-');
+          return `<li class="${i.q.n <= 3 ? 'perto' : ''}"><span class="td-dia"><b>${+dd}</b><span>${MES3[+m - 1]}</span></span>
+            <span class="td-txt">Entregar ${esc(i.nome)}<small>${i.sigla}</small></span><span class="td-q">${i.q.txt}</span></li>`; }).join('')}</ul>`
+      : `<p class="note" style="margin-top:0">Nenhuma entrega nos próximos 14 dias. A próxima é <b>${esc(pr0.nome)}</b> (${pr0.sigla}), em ${_dBR(pr0.data)}.</p>`)
+      + `<button class="ver-mais" type="button" data-ir="agenda">Ver a agenda completa ›</button></div>` : '';
     $('ini-discs').innerHTML = D.length ? `<h2 class="sec">Suas disciplinas</h2>${D.map(p => p.card).join('')}`
       : '<div class="panel">Nenhuma disciplina publicada para esta matrícula.</div>';
 
@@ -735,19 +900,23 @@
     $('tela-presenca').innerHTML = chips + D.map(p => `<div data-disc="${p.idx}">${p.presenca}</div>`).join('');
     _selDisc(D.length && D.some(p => p.idx === _discSel) ? _discSel : (D[0] ? D[0].idx : 0));
 
-    // ── Agenda: todas as disciplinas numa lista só ──
-    const itens = D.flatMap(p => p.agenda), porData = (a, b) => a.data < b.data ? -1 : a.data > b.data ? 1 : 0;
+    // ── Agenda: calendário do mês e, abaixo, as listas ──
     const grupoAg = (tit, arr, cl, texto) => arr.length ? `<div class="panel ag"><h3>${tit}</h3><ul class="cal">${arr.map(i =>
       `<li class="${cl(i)}"><span><span class="tag">${i.sigla}</span> ${esc(i.nome)}</span><span>${texto(i)}</span></li>`).join('')}</ul></div>` : '';
-    const atr = itens.filter(i => i.tipo === 'atraso').sort(porData), prx = itens.filter(i => i.tipo === 'proxima').sort(porData);
-    const agu = itens.filter(i => i.tipo === 'aguardando').sort(porData), sd = itens.filter(i => i.tipo === 'semdata');
-    $('tela-agenda').innerHTML = (atr.length + prx.length + agu.length + sd.length)
+    _cal.itens = itens.filter(i => i.data);
+    if (!_cal.y) {   // primeira vez: mês atual, com o dia de hoje (ou a próxima atividade do mês) selecionado
+      const h = new Date(); _cal.y = h.getFullYear(); _cal.m = h.getMonth();
+      const doMes = _cal.itens.map(i => i.data).filter(dt => dt.startsWith(hojeISO.slice(0, 7)) && dt >= hojeISO).sort();
+      _cal.sel = doMes[0] || null;
+    }
+    $('tela-agenda').innerHTML = (_cal.itens.length ? '<div class="panel calm" id="ag-cal"></div>' : '') + ((atr.length + prx.length + agu.length + sd.length)
       ? grupoAg('Atrasadas', atr, () => 'atraso', i => `${_dBR(i.data)} · ${i.q.txt}, sem nota`) +
         grupoAg('Próximas avaliações', prx, i => i.q.n <= 3 ? 'perto' : '', i => `${_dBR(i.data)} · ${i.q.txt}`) +
         grupoAg('Aguardando lançamento', agu, () => 'passou', i => `${_dBR(i.data)} · ${i.q.txt}`) +
         grupoAg('Sem data definida', sd, () => 'passou', () => 'data a definir') +
         (atr.length ? '<p class="note">Avaliação atrasada: a turma já tem nota e você ainda não. Converse com o professor para regularizar.</p>' : '')
-      : '<div class="panel vazio-msg">Nenhuma avaliação pendente. Quando o professor cadastrar o calendário, as datas aparecem aqui.</div>';
+      : `<div class="panel vazio-msg">${_cal.itens.length ? 'Nenhuma avaliação pendente.' : 'Nenhuma avaliação pendente. Quando o professor cadastrar o calendário, as datas aparecem aqui.'}</div>`);
+    _renderCal();
 
     // ── indicadores na barra ──
     const urg = atr.length + prx.filter(i => i.q.n <= 3).length;
@@ -758,6 +927,7 @@
 
     _sims.forEach((s, i) => { if (s) _simular(i); });
     try { localStorage.setItem(chave, JSON.stringify(novoVisto)); } catch (e) {}
+    document.body.classList.remove('gate-on'); $('v-instalar').hidden = true;
     $('sub').textContent = `Matrícula ${d.matricula}`;
     const h = new Date().getHours(), nome = (d.disciplinas || []).map(x => x.primeiroNome).find(Boolean);
     $('saud').textContent = `${h >= 5 && h < 12 ? 'Bom dia' : h >= 12 && h < 18 ? 'Boa tarde' : 'Boa noite'}${nome ? ', ' + nome : ''}!`;
@@ -889,7 +1059,8 @@
 
   function sair() {
     if ($('links-uteis')) $('links-uteis').innerHTML = '';
-    ['ini-chamada', 'ini-novidades', 'ini-avisos', 'ini-alertas', 'ini-discs', 'ini-links', 'tela-notas', 'tela-presenca', 'tela-agenda'].forEach(i => { $(i).innerHTML = ''; });
+    ['ini-chamada', 'ini-kpis', 'ini-aa', 'ini-novidades', 'ini-avisos', 'ini-alertas', 'ini-precisa', 'ini-discs', 'ini-links', 'tela-notas', 'tela-presenca', 'tela-agenda'].forEach(i => { $(i).innerHTML = ''; });
+    _cal.y = 0; _cal.sel = null;
     document.body.classList.remove('app'); _jaEntrou = false;
     history.replaceState(null, '', location.pathname + location.search);
     $('saud').hidden = true; $('saud').textContent = '';
@@ -904,50 +1075,49 @@
   let _pedido = null;
   const _standalone = () => window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
   const _ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
-  // ── Boas-vindas no primeiro acesso deste aparelho (v3.1): instalar, lembrar e conhecer as telas ──
   const _android = /android/i.test(navigator.userAgent);
-  let _bvNome = '';
-  function _bvVisto() { try { return localStorage.getItem('portal_bv_ok') === '1'; } catch (e) { return false; } }
-  function _bvInstalarHTML() {
-    if (_standalone()) return '<p class="bv-ok">✓ O portal já está instalado neste aparelho.</p>';
-    if (_pedido) return '<button class="primary bv-btn" type="button" id="bv-inst">Instalar no celular</button><p class="note">O portal ganha um ícone na tela inicial e abre direto nas suas notas.</p>';
-    if (_ios) return '<ol class="bv-passos"><li>Toque em <b>Compartilhar</b> (o quadrado com a seta, na barra do Safari).</li><li>Escolha <b>Adicionar à Tela de Início</b>.</li><li>Toque em <b>Adicionar</b>.</li></ol>';
-    if (_android) return '<ol class="bv-passos"><li>Toque no menu <b>⋮</b> do Chrome, no canto de cima.</li><li>Escolha <b>Instalar app</b> (ou <b>Adicionar à tela inicial</b>).</li><li>Confirme em <b>Instalar</b>.</li></ol>';
-    return '<p class="note">No computador, use o ícone de instalar na barra de endereço do Chrome ou do Edge. No celular, abra este link no Chrome (Android) ou no Safari (iPhone).</p>';
+  // ══ v3.2: no celular, o portal só abre instalado. A chamada pelo QR (link com t e p) nunca é bloqueada. ══
+  const _ua = navigator.userAgent;
+  const _ipad = /Macintosh/.test(_ua) && navigator.maxTouchPoints > 1;           // iPadOS se apresenta como Mac
+  const _movel = _ios || _ipad || _android;
+  const _inApp = /\bwv\b|FBAN|FBAV|FB_IAB|Instagram|Line\/|GSA\//.test(_ua) || ((_ios || _ipad) && !/Safari\//.test(_ua));
+  const _precisaInstalar = () => _movel && !_standalone() && !(TOK && PCH);
+  let _gNome = '';
+  const _SHARE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="ícone Compartilhar"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg>';
+  function _renderPortao() {
+    document.body.classList.add('gate-on');
+    $('v-login').hidden = true; $('v-res').hidden = true; $('v-invalido').hidden = true; $('v-instalar').hidden = false;
+    $('g-tit').textContent = _gNome ? `Olá, ${_gNome}!` : 'Boas-vindas!';
   }
-  function _bvLembrarHTML() {
-    let lembrado = false; try { lembrado = !!localStorage.getItem('portal_cred'); } catch (e) {}
-    return lembrado ? '<p class="bv-ok">✓ Este celular já abre seu portal direto, sem digitar o código.</p>'
-      : '<button class="ghost" type="button" id="bv-lembrar">Lembrar neste celular</button><span class="note"> Só no seu próprio celular.</span>';
+  function _guardarAcesso() {   // instalar é um gesto de "este celular é meu": o acesso passa a ser lembrado
+    try { if (_cred) { localStorage.setItem('portal_cred', JSON.stringify({ m: _cred.mat, c: _cred.cod })); $('lembrar').checked = true; } } catch (e) {}
   }
-  function _renderBoasVindas(d) {
-    const box = $('ini-boasvindas'); if (!box) return;
-    if (d) _bvNome = ((d.disciplinas || []).map(x => x.primeiroNome).find(Boolean)) || '';
-    if (_bvVisto()) { box.innerHTML = ''; return; }
-    box.innerHTML = `<div class="panel bv" role="region" aria-label="Boas-vindas">
-      <h2>Bem-vindo ao seu portal${_bvNome ? ', ' + esc(_bvNome) : ''}!</h2>
-      <p class="note">Aqui você acompanha notas, presença e prazos das disciplinas do Prof. Hugo.</p>
-      <div class="bv-sec"><h3>1. Instale no celular</h3><div id="bv-inst-box">${_bvInstalarHTML()}</div></div>
-      <div class="bv-sec"><h3>2. Ou só lembre o acesso</h3><div id="bv-lembrar-box">${_bvLembrarHTML()}</div></div>
-      <div class="bv-sec"><h3>3. Conheça as telas</h3><ul class="bv-tour">
-        <li><b>Início</b>: avisos, alertas e o resumo de cada disciplina.</li>
-        <li><b>Notas</b>: suas notas, quanto falta para 6 e o simulador.</li>
-        <li><b>Presença</b>: faltas em aulas e o histórico de cada aula.</li>
-        <li><b>Agenda</b>: próximas avaliações e entregas atrasadas.</li>
-        <li><b>Mais</b>: SIGAA, Classroom, WhatsApp do professor e Sair.</li></ul></div>
-      <button class="primary" type="button" id="bv-ok">Entendi</button></div>`;
-    _bvLigar();
+  function _passosHTML() {
+    const fim = '<p class="g-obs">Não conseguiu? Abra o mesmo link no computador ou fale com o professor.</p>';
+    if (_ios || _ipad) return `<div class="g-passos"><b>Para instalar no iPhone:</b><ol>
+        ${_inApp ? '<li>Abra este link no <b>Safari</b> (no menu do app, <b>Abrir no navegador</b>).</li>' : ''}
+        <li>Toque em <b>Compartilhar</b> ${_SHARE} na barra do Safari.</li>
+        <li>Escolha <b>Adicionar à Tela de Início</b> e toque em <b>Adicionar</b>.</li>
+        <li>Abra pelo ícone <b>Minhas notas</b>. Se o app pedir, digite sua matrícula e o código (só na primeira vez).</li></ol>
+        ${_cred ? `<div class="g-acesso">Tenha à mão: matrícula <b>${esc(_cred.mat)}</b> · código <b>${esc(_cred.cod)}</b></div>` : ''}${fim}</div>`;
+    return `<div class="g-passos"><b>Para instalar:</b><ol>
+        ${_inApp ? '<li>Toque no menu <b>⋮</b> e escolha <b>Abrir no Chrome</b>.</li>' : ''}
+        <li>No Chrome, toque no menu <b>⋮</b> (canto de cima, à direita).</li>
+        <li>Escolha <b>Instalar app</b> (ou <b>Adicionar à tela inicial</b>) e confirme.</li>
+        <li>Abra pelo ícone <b>Minhas notas</b> na tela inicial.</li></ol>
+        <p class="g-obs">${_inApp ? '' : 'Se o link abriu dentro do Gmail ou do WhatsApp e não aparece "Instalar app", use antes ⋮ → Abrir no Chrome. '}Se o app já estiver instalado, é só abrir pelo ícone.</p>${fim}</div>`;
   }
-  function _bvLigar() {
-    const bi = $('bv-inst'); if (bi) bi.onclick = async () => { if (!_pedido) return; _pedido.prompt(); try { await _pedido.userChoice; } catch (e) {} _pedido = null; _renderInstalar(); };
-    const bl = $('bv-lembrar'); if (bl) bl.onclick = () => {
-      try { localStorage.setItem('portal_cred', JSON.stringify({ m: _cred.mat, c: _cred.cod })); } catch (e) {}
-      $('lembrar').checked = true; $('bv-lembrar-box').innerHTML = _bvLembrarHTML(); _renderLembrar(); };
-    const ok = $('bv-ok'); if (ok) ok.onclick = () => { try { localStorage.setItem('portal_bv_ok', '1'); } catch (e) {} $('ini-boasvindas').innerHTML = ''; };
-  }
+  $('btn-instalar').addEventListener('click', async () => {
+    _guardarAcesso();
+    if (_pedido) {
+      const p = _pedido; _pedido = null; let r = null;
+      try { p.prompt(); r = await p.userChoice; } catch (e) {}
+      if (r && r.outcome === 'accepted') { $('g-ajuda').innerHTML = '<p class="g-ok">Instalando… Em instantes o ícone <b>Minhas notas</b> aparece na tela inicial.</p>'; return; }
+      if (r && r.outcome === 'dismissed') return;   // recusou: o botão continua ali
+    }
+    $('g-ajuda').innerHTML = _passosHTML();
+  });
   function _renderInstalar() {
-    const bvi = $('bv-inst-box'); if (bvi) { bvi.innerHTML = _bvInstalarHTML(); _bvLigar(); }
-    const bvl = $('bv-lembrar-box'); if (bvl) { bvl.innerHTML = _bvLembrarHTML(); _bvLigar(); }
     const box = $('instalar-box');
     if (_standalone()) { box.hidden = true; return; }
     if (_pedido) {
@@ -962,15 +1132,14 @@
   }
   window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); _pedido = e; _renderInstalar(); });
   window.addEventListener('appinstalled', () => {
-    _pedido = null; _renderInstalar();
-    // Instalar é um gesto de "este celular é meu": o acesso exibido passa a ser lembrado
-    try {
-      if (!$('v-res').hidden && $('mat').value && $('cod').value) {
-        localStorage.setItem('portal_cred', JSON.stringify({ m: $('mat').value.replace(/\D/g, ''), c: $('cod').value.trim().toUpperCase() }));
-        $('lembrar').checked = true;
-      }
-    } catch (e) {}
-    _renderInstalar(); _renderLembrar();   // boas-vindas e tela Mais mostram o acesso já lembrado
+    _pedido = null;
+    // Instalar é um gesto de "este celular é meu": o acesso validado passa a ser lembrado
+    if (!$('v-res').hidden || !$('v-instalar').hidden) _guardarAcesso();
+    if (!$('v-instalar').hidden) {
+      $('btn-instalar').hidden = true;
+      $('g-ajuda').innerHTML = '<p class="g-ok">✓ Instalado! Abra pelo ícone <b>Minhas notas</b> na tela inicial do celular.</p>';
+    }
+    _renderInstalar(); _renderLembrar();
   });
   if ('serviceWorker' in navigator && window.isSecureContext) {
     navigator.serviceWorker.register('./sw-aluno.js', { scope: './aluno' }).catch(() => {});
@@ -979,7 +1148,7 @@
 
   // ── início ──
   if (!OWNER || !GIST) { $('v-invalido').hidden = false; return; }
-  $('v-login').hidden = false;
+  if (_precisaInstalar()) _renderPortao(); else $('v-login').hidden = false;
   $('f').addEventListener('submit', e => { e.preventDefault(); consultar($('mat').value, $('cod').value); });
   $('sair').addEventListener('click', sair);
 

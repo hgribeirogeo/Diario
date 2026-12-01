@@ -1074,10 +1074,13 @@ function enviarLembretes() {
   </div>
   <div class="card">
     <div class="card-title">Aviso aos alunos e calendário de avaliações — <span id="aviso-ctx"></span></div>
-    <label style="font-size:.78rem;color:var(--muted);display:block">Aviso exibido no topo do portal desta disciplina (em branco, nada é exibido)
-      <textarea id="aviso-texto" class="annotation" maxlength="600" style="margin-top:4px" placeholder="Ex.: Seminário 3 remarcado para 25/11."></textarea>
+    <label style="font-size:.78rem;color:var(--muted);display:block">Aviso temporário exibido em “Avisos e alertas” no início do portal (em branco, nada é exibido)
+      <textarea id="aviso-texto" class="annotation" maxlength="600" style="margin-top:4px" placeholder="Ex.: Não haverá aula na quarta, 25/11. A prática será reposta em 02/12."></textarea>
     </label>
+    <div style="font-size:.72rem;color:var(--muted);margin-top:4px">As datas das avaliações não precisam ir no aviso: cadastre-as abaixo e elas aparecem no calendário da Agenda do aluno.</div>
     <div style="display:flex;gap:10px;margin:8px 0 16px;flex-wrap:wrap;align-items:center">
+      <label style="font-size:.75rem;color:var(--muted);display:flex;align-items:center;gap:6px">Exibir até
+        <input type="date" id="aviso-ate" title="Depois desta data o aviso some sozinho do portal. Em branco: fica até você apagar."></label>
       <button class="btn btn-primary btn-sm" onclick="salvarAviso()">Salvar aviso</button>
       <span id="aviso-info" style="font-size:.75rem;color:var(--muted)"></span>
     </div>
@@ -1089,6 +1092,7 @@ function enviarLembretes() {
       <div class="card-title">QR code geral do portal</div>
       <div id="portal-qr" style="display:inline-block;background:#fff;padding:10px;border-radius:8px"></div>
       <div id="portal-link" style="font-size:.72rem;color:var(--muted);word-break:break-all;margin-top:10px"></div>
+      <div id="portal-padrao" style="font-size:.74rem;margin-top:8px;text-align:left" hidden></div>
       <button class="btn btn-ghost btn-sm" style="margin-top:8px" onclick="copiarLinkPortal()">📋 Copiar link</button>
     </div>
     <div class="card">
@@ -3297,7 +3301,7 @@ function _registrosContexto(discId, sk){
         alvo: alvo ? { nota: alvo.x, pendentes: alvo.pendentes } : null,
         freq: fr ? { faltasH: fr.faltasH, ch: fr.ch, pct: +fr.pct.toFixed(2), limiteH: fr.limiteH,
                      restanteH: fr.restanteH, importadoEm: fr.importadoEm } : null,
-        aviso: dados.aviso && dados.aviso.texto ? { texto: dados.aviso.texto, em: dados.aviso.em } : null,
+        aviso: dados.aviso && dados.aviso.texto ? Object.assign({ texto: dados.aviso.texto, em: dados.aviso.em }, dados.aviso.ate ? { ate: dados.aviso.ate } : {}) : null,
         datas: dados.datas || {}, pesos: pesosEsquema(discId),
         hAula: +disc.hAula || null,
         classroom: classroomDe(discId, sk, tid) || null,
@@ -3390,6 +3394,28 @@ async function publicarPortal(incluir, opts = {}){
   }
 }
 
+// v3.2: o app instalado no iPhone abre sem parâmetros e usa o portal padrão gravado no aluno.html.
+// Confere se esse padrão é o mesmo Gist publicado por este DiárioProf.
+let _padraoAluno;   // undefined: não conferido; null: indisponível; {owner, gist}
+async function _conferirPadraoAluno(){
+  const el = document.getElementById('portal-padrao'), p = portalCfg();
+  if (!el || !p.gistId || !/^https?:$/.test(location.protocol)) return;
+  if (_padraoAluno === undefined) {
+    _padraoAluno = null;
+    try {
+      const t = await (await fetch('aluno.html', { cache: 'no-store' })).text();
+      const o = t.match(/OWNER_PADRAO = '([^']*)'/), g = t.match(/GIST_PADRAO = '([^']*)'/);
+      if (o && g) _padraoAluno = { owner: o[1], gist: g[1] };
+    } catch (e) {}
+  }
+  const a = _padraoAluno;
+  if (!a) { el.hidden = true; return; }
+  const ok = a.gist === p.gistId && a.owner.toLowerCase() === String(p.owner || '').toLowerCase();
+  el.hidden = ok;
+  el.innerHTML = ok ? '' : `<b style="color:var(--danger,#B3261E)">⚠ O app instalado no iPhone aponta para outro portal.</b>
+    No aluno.html, troque <code>OWNER_PADRAO = '${_esc(a.owner)}'</code> por <code>'${_esc(p.owner || '')}'</code> e
+    <code>GIST_PADRAO = '${_esc(a.gist)}'</code> por <code>'${_esc(p.gistId)}'</code>, e envie o arquivo ao GitHub.`;
+}
 function renderPortal(){
   const p     = portalCfg();
   const disc  = state.disciplinas.find(d => d.id === ctx.discId);
@@ -3412,6 +3438,7 @@ function renderPortal(){
     qr.innerHTML = '<div style="color:#555;font-size:.75rem;width:200px;padding:30px 10px">Publique uma disciplina para gerar o QR code do portal.</div>';
     lk.textContent = '';
   }
+  _conferirPadraoAluno();
 
   let novos = false;
   const rows = [];
@@ -3660,7 +3687,7 @@ ${pessoal}
 
 Ou acesse ${url} e digite a matrícula e o código.
 
-Ao abrir o link pela primeira vez, siga o passo a passo de boas-vindas para instalar o portal no celular.
+Abra o link no celular e toque em "Instalar no celular". O portal fica como um aplicativo na tela inicial, com acesso rápido às notas, presenças e avisos.
 
 O código é pessoal e abre somente as notas da sua matrícula. Não o compartilhe.
 As notas são atualizadas no portal ao longo do semestre, à medida que forem lançadas.
@@ -3674,7 +3701,7 @@ EECA/UFG`;
 Código de acesso: <b style="font-family:'Courier New',monospace;font-size:18px;letter-spacing:3px">${cod}</b></p>
 <p><a href="${pessoal}" style="display:inline-block;background:#1F5FAE;color:#fff;text-decoration:none;padding:10px 18px;border-radius:8px;font-weight:bold">Ver minhas notas</a></p>
 <p style="font-size:13px;color:#5B6B7E">Se o botão não abrir, acesse <a href="${url}">${url}</a> e digite a matrícula e o código.</p>
-<p style="font-size:13px;color:#5B6B7E">Ao abrir o link pela primeira vez, siga o passo a passo de <b>boas-vindas</b> para instalar o portal no celular.</p>
+<p style="font-size:13px;color:#5B6B7E">Abra o link no celular e toque em <b>Instalar no celular</b>. O portal fica como um aplicativo na tela inicial, com acesso rápido às notas, presenças e avisos.</p>
 <p style="font-size:13px;color:#5B6B7E">O código é pessoal e abre somente as notas da sua matrícula. Não o compartilhe.
 As notas são atualizadas no portal ao longo do semestre, à medida que forem lançadas.</p>
 <p>Prof. Hugo José Ribeiro<br>EECA/UFG</p></div>`;
@@ -4196,7 +4223,15 @@ function renderAvisoCalendario() {
   c.textContent = `${disc.codigo} · ${ctx.ano}.${ctx.semestre}`;
   const ta = document.getElementById('aviso-texto');
   if (document.activeElement !== ta) ta.value = (d.aviso && d.aviso.texto) || '';
-  document.getElementById('aviso-info').textContent = d.aviso && d.aviso.texto ? `Salvo em ${_fmtDH(d.aviso.em)}` : 'Nenhum aviso publicado.';
+  const ateEl = document.getElementById('aviso-ate');
+  if (ateEl && document.activeElement !== ateEl) ateEl.value = (d.aviso && d.aviso.ate) || '';
+  const hojeISO = new Date().toLocaleDateString('sv-SE');
+  let info = 'Nenhum aviso publicado.';
+  if (d.aviso && d.aviso.texto) {
+    info = `Salvo em ${_fmtDH(d.aviso.em)}`;
+    if (d.aviso.ate) info += d.aviso.ate < hojeISO ? ` · expirado em ${d.aviso.ate.split('-').reverse().join('/')} (não aparece mais para os alunos)` : ` · exibido até ${d.aviso.ate.split('-').reverse().join('/')}`;
+  }
+  document.getElementById('aviso-info').textContent = info;
   const datas = d.datas || {};
   document.getElementById('datas-grid').innerHTML = esq().campos.map(cp => `
     <label style="font-size:.75rem;color:var(--muted);display:flex;flex-direction:column;gap:3px">${cp.k} · ${_esc(cp.nome)}
@@ -4204,7 +4239,8 @@ function renderAvisoCalendario() {
 }
 function salvarAviso() {
   const t = document.getElementById('aviso-texto').value.trim(), d = ctxData();
-  if (t) d.aviso = { texto: t.slice(0, 600), em: new Date().toISOString() }; else delete d.aviso;
+  const ateEl = document.getElementById('aviso-ate'), ate = ateEl && /^\d{4}-\d{2}-\d{2}$/.test(ateEl.value) ? ateEl.value : '';
+  if (t) { d.aviso = { texto: t.slice(0, 600), em: new Date().toISOString() }; if (ate) d.aviso.ate = ate; } else delete d.aviso;
   saveAll(); renderAvisoCalendario(); renderPortal();
   toast(t ? 'Aviso salvo. Publique o portal para os alunos verem.' : 'Aviso removido. Publique o portal para atualizar.');
 }
