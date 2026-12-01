@@ -212,18 +212,103 @@
   @media (prefers-reduced-motion: no-preference) {
     .rod .fill { transition: width .6s ease-out; }
   }
+
+  /* ══ APLICATIVO EM CINCO TELAS (v3.0) ══ */
+  body.app #top-login { display: none; }
+  body.app .wrap { max-width: 38rem; padding-top: 0; padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+  .appbar { position: sticky; top: 0; z-index: 20; background: var(--bg); padding: calc(14px + env(safe-area-inset-top, 0px)) 0 10px;
+            margin: 0 -2px; border-bottom: 1px solid transparent; }
+  .appbar h1 { font-size: 1.5rem; line-height: 1.2; }
+  .appbar .sub { color: var(--soft); font-size: .85rem; margin-top: 2px; }
+  .appbar .saud { margin: 0; font-size: 1.05rem; }
+  body[data-tela="inicio"] .appbar h1 { display: none; }
+  body[data-tela="inicio"] .appbar .saud { font-size: 1.5rem; color: var(--ink); line-height: 1.2; }
+  body:not([data-tela="inicio"]) .appbar .saud, body:not([data-tela="inicio"]) .appbar .sub { display: none; }
+  .tela > .panel:first-child, .tela > div:first-child > .panel:first-child { margin-top: 12px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .tela:not([hidden]) { animation: entra .2s ease-out; }
+    @keyframes entra { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  }
+  .sec { font-size: 1rem; margin: 24px 2px 0; color: var(--soft); text-transform: uppercase; letter-spacing: .06em; font-size: .8rem; }
+  .panel.pa { padding: 12px 14px; margin-top: 12px; }
+  .panel.pa .aviso-prof, .panel.pa .alertas { margin-top: 0; }
+  .tag { display: inline-block; font-size: .7rem; font-weight: 700; color: var(--blue); border: 1px solid var(--blue); border-radius: 6px; padding: 0 5px; vertical-align: 1px; }
+  .vazio-msg { color: var(--soft); font-size: .92rem; margin-top: 14px; }
+
+  /* cartão de disciplina no Início */
+  .dcard { margin-top: 12px; padding: 16px; }
+  .dc-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .dc-id { min-width: 0; }
+  .dc-sigla { font-size: .78rem; color: var(--soft); font-weight: 700; letter-spacing: .02em; }
+  .dcard h2 { font-size: 1.05rem; line-height: 1.3; }
+  .dcard .badge { flex-shrink: 0; font-size: .75rem; }
+  .dc-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+  .stat { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; text-align: left; font: inherit; color: var(--ink); cursor: pointer;
+          background: var(--field); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; min-height: 96px; }
+  .stat:hover, .stat:focus-visible { border-color: var(--blue); }
+  .st-k { font-size: .78rem; color: var(--soft); font-weight: 700; }
+  .st-v { font-size: 1.7rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .st-v.st-nd { color: var(--soft); }
+  .st-bar { position: relative; width: 100%; height: 6px; border-radius: 3px; background: var(--line); margin: 4px 0 2px; }
+  .st-bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; }
+  .st-bar b { position: absolute; top: -3px; width: 2px; height: 12px; background: var(--ink); }
+  .st-s { font-size: .74rem; color: var(--soft); line-height: 1.3; }
+  .st-s .novo { font-style: normal; }
+  .dcard .jornada { margin-top: 10px; }
+
+  /* seletor de disciplina (Notas e Presença) */
+  .chips { display: flex; gap: 8px; overflow-x: auto; padding: 12px 0 2px; scrollbar-width: none; }
+  .chip { font: inherit; font-weight: 700; font-size: .88rem; white-space: nowrap; padding: 8px 14px; min-height: 40px; border-radius: 999px; cursor: pointer;
+          background: var(--paper); color: var(--ink); border: 1.5px solid var(--line); }
+  .chip.on { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .g-um { max-width: 260px; margin: 14px auto 0; }
+  .ag h3, .rules h3, .conta h3 { margin-top: 0; font-size: 1rem; }
+  .ag .cal li span:first-child { white-space: normal; }
+  .rules h3 { color: var(--ink); margin-bottom: 8px; }
+
+  /* acesso rápido em miniatura no Início */
+  .lkm-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 10px; margin-top: 10px; }
+  .lkm { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 6px; border-radius: 14px; text-decoration: none; color: var(--ink);
+         background: var(--paper); border: 1px solid var(--line); font-size: .78rem; font-weight: 700; text-align: center; line-height: 1.2; }
+  .lkm:hover, .lkm:focus-visible { border-color: var(--blue); }
+  .lkm svg { width: 40px; height: 40px; }
+  .upd-ini { margin-top: 18px; text-align: center; font-size: .78rem; color: var(--soft); }
+  .upd-ini.off { color: var(--pend); font-weight: 700; }
+  .lembrar-status { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: .9rem; }
+  .conta .foot { margin-top: 14px; }
+
+  /* barra de navegação: embaixo no celular */
+  .tabbar { display: none; }
+  body.app .tabbar { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+           background: var(--paper); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom, 0px); box-shadow: 0 -4px 16px #0000000f; }
+  .tab { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 62px;
+         font: inherit; font-size: .72rem; color: var(--soft); background: none; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .tab svg { width: 25px; height: 25px; }
+  .tab.on { color: var(--blue); font-weight: 700; }
+  .tab.on::before { content: ''; position: absolute; top: 0; left: 28%; right: 28%; height: 3px; border-radius: 0 0 3px 3px; background: var(--blue); }
+  .tab:focus-visible { outline: 3px solid var(--blue); outline-offset: -3px; }
+  .dot { position: absolute; top: 9px; left: calc(50% + 8px); width: 10px; height: 10px; border-radius: 50%; background: var(--bad); border: 2px solid var(--paper); }
+  .cnt { position: absolute; top: 6px; left: calc(50% + 7px); min-width: 19px; height: 19px; padding: 0 5px; border-radius: 10px; background: var(--bad); color: #fff;
+         font-style: normal; font-size: .68rem; font-weight: 700; line-height: 19px; text-align: center; border: 2px solid var(--paper); box-sizing: content-box; }
+  @media (max-width: 360px) { .dc-stats { grid-template-columns: 1fr; } .tab { font-size: .66rem; } }
+
+  /* tablet e computador: barra na lateral */
+  @media (min-width: 768px) {
+    body.app { padding-left: 96px; }
+    body.app .tabbar { top: 0; bottom: 0; right: auto; width: 96px; grid-template-columns: none; grid-auto-rows: 78px; align-content: start;
+             padding-top: calc(20px + env(safe-area-inset-top, 0px)); border-top: 0; border-right: 1px solid var(--line); box-shadow: none; }
+    .tab.on::before { top: 18%; bottom: 18%; left: 0; right: auto; width: 3px; height: auto; border-radius: 0 3px 3px 0; }
+    body.app .wrap { padding-bottom: 48px; }
+  }
 </style>
 </head>
 <body>
 <main class="wrap">
 
-  <div class="top">
-    <div class="saud" id="saud" hidden></div>
+  <div class="top" id="top-login">
     <h1>Minhas notas</h1>
-    <p id="sub">Portal do Aluno · Prof. Hugo José Ribeiro · EECA/UFG</p>
+    <p>Portal do Aluno · Prof. Hugo José Ribeiro · EECA/UFG</p>
   </div>
-
-  <div class="panel instalar" id="instalar-box" hidden></div>
 
   <!-- Link inválido -->
   <section class="panel" id="v-invalido" hidden>
@@ -248,21 +333,54 @@
     <p class="privacy">Cada código abre apenas as notas da própria matrícula. Não compartilhe o seu. Só marque "Lembrar" no seu próprio celular.</p>
   </section>
 
-  <!-- Resultado -->
+  <!-- Aplicativo: cinco telas -->
   <section id="v-res" hidden>
-    <div id="res"></div>
+    <header class="appbar">
+      <div class="saud" id="saud" hidden></div>
+      <h1 id="titulo">Início</h1>
+      <p id="sub" class="sub">Portal do Aluno · Prof. Hugo José Ribeiro · EECA/UFG</p>
+    </header>
 
-    <div class="panel rules">
-      <p><b>Aprovação:</b> média final (MF) igual ou maior que 6,0, com todas as avaliações lançadas, e presença de pelo menos 75% da carga horária.</p>
-      <p><b>Avaliação não entregue vale zero.</b> Por isso a média parcial sobe à medida que as notas são lançadas.</p>
+    <div id="res">
+      <section class="tela" data-tela="inicio" id="tela-inicio">
+        <div id="ini-chamada"></div>
+        <div id="ini-novidades"></div>
+        <div id="ini-avisos"></div>
+        <div id="ini-alertas"></div>
+        <div id="ini-discs"></div>
+        <div id="ini-links"></div>
+        <div class="panel instalar" id="instalar-box" hidden></div>
+        <p class="upd-ini" id="upd-ini"></p>
+      </section>
+      <section class="tela" data-tela="notas" id="tela-notas" hidden></section>
+      <section class="tela" data-tela="presenca" id="tela-presenca" hidden></section>
+      <section class="tela" data-tela="agenda" id="tela-agenda" hidden></section>
+      <section class="tela" data-tela="mais" id="tela-mais" hidden>
+        <div id="links-uteis"></div>
+        <div class="panel rules">
+          <h3>Como funciona a aprovação</h3>
+          <p><b>Aprovação:</b> média final (MF) igual ou maior que 6,0, com todas as avaliações lançadas, e presença de pelo menos 75% da carga horária.</p>
+          <p><b>Avaliação não entregue vale zero.</b> Por isso a média parcial sobe à medida que as notas são lançadas.</p>
+          <p><b>Frequência:</b> o registro oficial é o do SIGAA; o portal mostra o mapa importado pelo professor.</p>
+        </div>
+        <div class="panel conta">
+          <h3>Este celular</h3>
+          <div class="lembrar-status" id="lembrar-status"></div>
+          <div class="foot">
+            <span id="upd"></span>
+            <button class="ghost" id="sair" type="button">Sair</button>
+          </div>
+        </div>
+      </section>
     </div>
 
-    <div id="links-uteis"></div>
-
-    <div class="foot">
-      <span id="upd"></span>
-      <button class="ghost" id="sair" type="button">Sair</button>
-    </div>
+    <nav class="tabbar" aria-label="Telas do portal">
+    <button class="tab" type="button" data-tela="inicio" aria-label="Início"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>Início</span><i class="dot" id="dot-inicio" hidden></i></button>
+    <button class="tab" type="button" data-tela="notas" aria-label="Notas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v3h6V3M9 11h6M9 15h4"/></svg><span>Notas</span><i class="dot" id="dot-notas" hidden></i></button>
+    <button class="tab" type="button" data-tela="presenca" aria-label="Presença"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8.5 15.5l2.2 2.2 4.8-4.8"/></svg><span>Presença</span><i class="dot" id="dot-presenca" hidden></i></button>
+    <button class="tab" type="button" data-tela="agenda" aria-label="Agenda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Agenda</span><i class="cnt" id="cnt-agenda" hidden></i></button>
+    <button class="tab" type="button" data-tela="mais" aria-label="Mais"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><span>Mais</span></button>
+    </nav>
   </section>
 
 </main>
@@ -342,6 +460,7 @@
       _cred = { mat, cod }; _chamURL = arq.chamada || null;
       _renderLinks(arq.links, dados);
       _renderChamada(dados);
+      _renderLembrar();
       try {
         if ($('lembrar').checked) localStorage.setItem('portal_cred', JSON.stringify({ m: mat, c: cod }));
         else localStorage.removeItem('portal_cred');
@@ -394,7 +513,7 @@
   function _historico(x, idx) {
     const H = x.hist || {}, dias = H.dias || {}, pr = H.pratica, ha = x.hAula;
     const datas = [...new Set([...Object.keys(dias), ...(pr ? [...pr.datas, ...pr.folgas, ...pr.registros] : [])])].sort();
-    if (!datas.length) return `<div class="hist" id="hist-${idx}" hidden><p class="note">O histórico aparece depois do próximo lançamento do professor.</p></div>`;
+    if (!datas.length) return `<div class="hist" id="hist-${idx}"><p class="note">O histórico aparece depois do próximo lançamento do professor.</p></div>`;
     const linhas = datas.map(d => {
       const v = dias[d];
       const sig = v === undefined ? '<span class="h-pend">ainda não lançado</span>' : v === 0 ? '<span class="h-ok">presente</span>'
@@ -404,7 +523,7 @@
         : pr.registros.includes(d) ? '<span class="h-ok">✓ registrada</span>' : pr.datas.includes(d) ? '<span class="h-falta">✗ sem registro</span>' : '<span class="h-pend">sem chamada pelo QR</span>';
       return `<tr><td>${_SEM[new Date(d + 'T12:00:00').getDay()]}, ${_dBR(d)}</td><td>${sig}</td>${pr ? `<td>${p}</td>` : ''}</tr>`;
     }).join('');
-    return `<div class="hist" id="hist-${idx}" hidden><h3>Histórico de presenças</h3>
+    return `<div class="hist" id="hist-${idx}"><h3>Histórico de presenças</h3>
       <table><thead><tr><th>Aula</th><th>SIGAA (oficial)</th>${pr ? '<th>Prática (QR)</th>' : ''}</tr></thead><tbody>${linhas}</tbody></table>
       <p class="note">O registro oficial é o do SIGAA${ha ? `; cada aula tem ${ha} h` : ''}. ${pr ? 'A coluna "Prática" mostra o seu registro pelo QR. ' : ''}Se algo não confere, fale com o professor.</p></div>`;
   }
@@ -415,12 +534,44 @@
       : `<div class="cell${novo ? ' cell-novo' : ''}">${novo ? '<span class="novo">novo</span>' : ''}<div class="k">${esc(c.nome)}</div><div class="v">${n2(v)}</div></div>`;
   }
 
+  // ══ NAVEGAÇÃO ENTRE TELAS (v3.0): Início, Notas, Presença, Agenda, Mais ══
+  const TELAS = { inicio: 'Início', notas: 'Notas', presenca: 'Presença', agenda: 'Agenda', mais: 'Mais' };
+  let _tela = 'inicio', _discSel = 0;
+  const _telaDoHash = () => { const t = location.hash.replace(/^#/, ''); return TELAS[t] ? t : null; };
+  const _telaInicial = _telaDoHash();
+  function _selDisc(i) {
+    _discSel = i;
+    document.querySelectorAll('[data-disc]').forEach(el => { el.hidden = +el.dataset.disc !== i; });
+    document.querySelectorAll('.chip').forEach(c => { const on = +c.dataset.sel === i; c.classList.toggle('on', on); c.setAttribute('aria-pressed', on); });
+  }
+  function irPara(t, opt = {}) {
+    if (!TELAS[t]) t = 'inicio';
+    if (opt.disc !== undefined && !isNaN(opt.disc)) _selDisc(opt.disc);
+    _tela = t;
+    document.querySelectorAll('.tela').forEach(s => { s.hidden = s.dataset.tela !== t; });
+    document.querySelectorAll('.tab').forEach(b => {
+      const on = b.dataset.tela === t; b.classList.toggle('on', on);
+      if (on) { b.setAttribute('aria-current', 'page'); const d = b.querySelector('.dot'); if (d) d.hidden = true; } else b.removeAttribute('aria-current');
+    });
+    $('titulo').textContent = TELAS[t];
+    document.body.dataset.tela = t;
+    const url = location.pathname + location.search + '#' + t;
+    if (opt.substituir) history.replaceState({ t }, '', url); else if (location.hash !== '#' + t) history.pushState({ t }, '', url);
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('popstate', () => { if (!$('v-res').hidden) irPara(_telaDoHash() || 'inicio', { substituir: true }); });
+  document.addEventListener('click', e => {
+    const tab = e.target.closest && e.target.closest('.tab'); if (tab) { irPara(tab.dataset.tela); return; }
+    const ir = e.target.closest && e.target.closest('[data-ir]'); if (ir) { irPara(ir.dataset.ir, { disc: ir.dataset.i !== undefined ? +ir.dataset.i : undefined }); return; }
+    const ch = e.target.closest && e.target.closest('.chip'); if (ch) _selDisc(+ch.dataset.sel);
+  });
+
   function mostrar(d, atualizado, cod) {
     const chave = _chaveVisto(d.matricula);
     let visto = null; try { visto = JSON.parse(localStorage.getItem(chave) || 'null'); } catch (e) {}
-    const novoVisto = {}, novidades = [];
+    const novoVisto = {}, novidades = [], D = [];
     _sims.length = 0;
-    const html = (d.disciplinas || []).map((x, idx) => {
+    (d.disciplinas || []).forEach((x, idx) => {
       const campos = x.campos || CAMPOS_ANTIGOS, linhas = x.linhas || LINHAS_ANTIGAS, formula = x.formula || FORMULA_ANTIGA;
       const total = x.total || campos.length, nt = x.notas || {}, fr = x.freq || null;
       const repFreq = x.situacao === 'REPROVADO POR FREQUÊNCIA';
@@ -429,7 +580,7 @@
       const corMF = x.MF >= 6 ? 'var(--ok)' : x.MF >= 4 ? 'var(--pend)' : 'var(--bad)';
       const parcial = (x.entregas ?? total) < total;
       const vazio = c => nt[c.k] === null || nt[c.k] === undefined;
-      const sigla = esc(String(x.disciplina).split(' · ')[0]);
+      const partes = String(x.disciplina).split(' · '), sigla = esc(partes[0]), nomeD = esc(partes.slice(1).join(' · ') || partes[0]);
 
       // novidades desde a última visita
       const kD = x.disciplina + '|' + x.semestre, pv = visto && visto[kD];
@@ -444,41 +595,37 @@
 
       const gMedia = medidor({ valor: x.MF, max: 10, limiar: 6, cor: corMF, rotulo: parcial ? 'Média parcial' : 'Média final',
         texto: n2(x.MF), sub: `mínimo 6,0 · ${x.entregas} de ${total} avaliações` });
-      let gFreq;
+      let gFreq = '', pres = null, corF = 'var(--soft)';
       if (fr) {
-        const pres = 100 - fr.pct, corF = fr.faltasH > fr.limiteH ? 'var(--bad)' : fr.faltasH > fr.ch * 0.2 ? 'var(--pend)' : 'var(--ok)';
+        pres = 100 - fr.pct; corF = fr.faltasH > fr.limiteH ? 'var(--bad)' : fr.faltasH > fr.ch * 0.2 ? 'var(--pend)' : 'var(--ok)';
         gFreq = medidor({ valor: pres, max: 100, limiar: 75, cor: corF, rotulo: 'Presença', texto: h1(pres) + '%',
-          sub: `mínimo 75% · ${x.hAula ? _aulas(fr.faltasH / x.hAula) : h1(fr.faltasH) + ' h'} de falta${freqNova ? ' · atualizada' : ''}` })
-          .replace('<figure class="gauge">', `<figure class="gauge clicavel" data-hist="${idx}" role="button" tabindex="0" aria-label="Ver histórico de presenças">`)
-          .replace('</figcaption>', '<span class="ver-hist">Ver histórico ›</span></figcaption>');
-      } else {
-        gFreq = `<figure class="gauge vazio"><div>Frequência<br>ainda não lançada</div><figcaption><b>Presença</b><span>mínimo 75%</span></figcaption></figure>`;
+          sub: `mínimo 75% · ${x.hAula ? _aulas(fr.faltasH / x.hAula) : h1(fr.faltasH) + ' h'} de falta${freqNova ? ' · atualizada' : ''}` });
       }
 
-      const avisos = [];
+      const avisosNota = [], avisosFreq = [];
       if (x.alvo && !repFreq) {
         const a = x.alvo, q = a.pendentes === 1 ? 'na avaliação que falta' : `nas ${a.pendentes} avaliações que faltam`;
-        if (a.nota <= 0) avisos.push(`<b>Média 6 já garantida pelas notas</b>, mesmo que as próximas avaliações fiquem em zero.`);
-        else if (a.nota > 10) avisos.push(`Mesmo com 10 ${q}, a média final não chega a 6. <b>Procure o professor.</b>`);
-        else avisos.push(`Para chegar à <b>média 6</b>, você precisa de média <b>${n2(a.nota)}</b> ${q}.`);
+        if (a.nota <= 0) avisosNota.push(`<b>Média 6 já garantida pelas notas</b>, mesmo que as próximas avaliações fiquem em zero.`);
+        else if (a.nota > 10) avisosNota.push(`Mesmo com 10 ${q}, a média final não chega a 6. <b>Procure o professor.</b>`);
+        else avisosNota.push(`Para chegar à <b>média 6</b>, você precisa de média <b>${n2(a.nota)}</b> ${q}.`);
       }
       // Alertas: atraso só quando a avaliação já foi corrigida para a turma e o aluno está sem nota
-      const alertas = [], lanc = x.lancadas || [], datasA = x.datas || {};
+      const alertasNota = [], alertasFreq = [], lanc = x.lancadas || [], datas = x.datas || {};
       campos.filter(c => vazio(c) && lanc.includes(c.k)).forEach(c => {
-        const q = datasA[c.k] ? _quando(datasA[c.k]) : null;
-        alertas.push(q && q.n < 0
-          ? `<b>${esc(c.nome)}</b>: entrega atrasada há ${-q.n} dia${-q.n === 1 ? '' : 's'} (prevista para ${_dBR(datasA[c.k])}). A avaliação já foi corrigida para a turma e você está sem nota. Converse com o professor para regularizar.`
+        const q = datas[c.k] ? _quando(datas[c.k]) : null;
+        alertasNota.push(q && q.n < 0
+          ? `<b>${esc(c.nome)}</b>: entrega atrasada há ${-q.n} dia${-q.n === 1 ? '' : 's'} (prevista para ${_dBR(datas[c.k])}). A avaliação já foi corrigida para a turma e você está sem nota. Converse com o professor para regularizar.`
           : `<b>${esc(c.nome)}</b>: a avaliação já foi corrigida para a turma e você está sem nota. Se não entregou, converse com o professor para regularizar.`);
       });
       if (fr) {
         const ha = x.hAula;
-        if (fr.faltasH > fr.limiteH) alertas.push(`<b>Limite de faltas ultrapassado</b>: ${_emAulas(fr.faltasH, ha)} de falta, para um limite de ${_emAulas(fr.limiteH, ha)} (25% de ${fr.ch} h). Pelo regulamento, isso leva à reprovação por frequência. Procure o professor.`);
+        if (fr.faltasH > fr.limiteH) alertasFreq.push(`<b>Limite de faltas ultrapassado</b>: ${_emAulas(fr.faltasH, ha)} de falta, para um limite de ${_emAulas(fr.limiteH, ha)} (25% de ${fr.ch} h). Pelo regulamento, isso leva à reprovação por frequência. Procure o professor.`);
         else {
           if (fr.faltasH >= fr.limiteH * 0.75 && fr.faltasH > 0)
-            alertas.push(`<b>Atenção à frequência:</b> você já usou ${_emAulas(fr.faltasH, ha)} do limite de ${_emAulas(fr.limiteH, ha)}. Evite novas faltas.`);
+            alertasFreq.push(`<b>Atenção à frequência:</b> você já usou ${_emAulas(fr.faltasH, ha)} do limite de ${_emAulas(fr.limiteH, ha)}. Evite novas faltas.`);
           const resta = ha ? Math.floor(fr.restanteH / ha + 1e-9) : null;
-          avisos.push(ha ? `Você ainda pode faltar <b>${_aulas(resta)}</b> (${h1(fr.restanteH)} h). Limite: ${_emAulas(fr.limiteH, ha)}, 25% de ${fr.ch} h.`
-                         : `Você ainda pode faltar <b>${h1(fr.restanteH)} h</b> (limite de ${h1(fr.limiteH)} h, 25% de ${fr.ch} h).`);
+          avisosFreq.push(ha ? `Você ainda pode faltar <b>${_aulas(resta)}</b> (${h1(fr.restanteH)} h). Limite: ${_emAulas(fr.limiteH, ha)}, 25% de ${fr.ch} h.`
+                             : `Você ainda pode faltar <b>${h1(fr.restanteH)} h</b> (limite de ${h1(fr.limiteH)} h, 25% de ${fr.ch} h).`);
         }
       }
 
@@ -487,16 +634,15 @@
       const blocos = grupos.map(g => `<h3>${esc(g.nome)}</h3>
         <div class="row" style="grid-template-columns:repeat(${Math.min(g.itens.length, 4)},1fr)">${g.itens.map(c => cell(c, nt[c.k], novos.includes(c.k))).join('')}</div>`).join('');
 
-      const avisoProf = x.aviso ? `<div class="aviso-prof">${avisoNovo ? '<span class="novo">novo</span>' : ''}<b>Aviso do professor</b>
+      const avisoProf = x.aviso ? `<div class="aviso-prof">${avisoNovo ? '<span class="novo">novo</span>' : ''}<b>Aviso do professor · ${sigla}</b>
         <span class="aviso-data">${new Date(x.aviso.em).toLocaleDateString('pt-BR')}</span><div class="aviso-txt">${esc(x.aviso.texto)}</div></div>` : '';
 
-      // calendário das avaliações ainda sem nota
-      const datas = x.datas || {};
-      const agenda = campos.filter(c => vazio(c) && datas[c.k]).sort((a, b) => datas[a.k] < datas[b.k] ? -1 : 1);
-      const cal = agenda.length ? `<h3>Próximas avaliações</h3><ul class="cal">${agenda.map(c => {
+      // itens da agenda: avaliações ainda sem nota
+      const agenda = campos.filter(vazio).map(c => {
+        if (!datas[c.k]) return { sigla, nome: c.nome, data: null, tipo: 'semdata' };
         const q = _quando(datas[c.k]), passou = q.n < 0;
-        const semNota = passou && (x.lancadas || []).includes(c.k);
-        return `<li class="${semNota ? 'atraso' : passou ? 'passou' : q.n <= 3 ? 'perto' : ''}"><span>${esc(c.nome)}</span><span>${_dBR(datas[c.k])} · ${semNota ? q.txt + ', sem nota (veja os alertas)' : passou ? q.txt + ', aguardando lançamento' : q.txt}</span></li>`; }).join('')}</ul>` : '';
+        return { sigla, nome: c.nome, data: datas[c.k], q, tipo: passou ? (lanc.includes(c.k) ? 'atraso' : 'aguardando') : 'proxima' };
+      });
 
       // Sua jornada: progresso nas avaliações e na presença, e o próximo passo concreto
       const pendentes = campos.filter(vazio), feitas = x.entregas || 0;
@@ -523,48 +669,107 @@
         </div></div>`;
 
       // simulador (só com os pesos publicados pela versão nova)
-      const pend = campos.filter(vazio);
       let sim = '';
-      if (x.pesos && pend.length && !repFreq) {
+      if (x.pesos && pendentes.length && !repFreq) {
         _sims[idx] = { pesos: x.pesos, notas: nt, campos };
         sim = `<details class="sim"><summary>Simular minha média</summary>
           <p class="note">Digite notas hipotéticas para as avaliações que faltam (0 a 10). Em branco conta como zero.</p>
-          <div class="sim-grid">${pend.map(c => `<label>${esc(c.nome)}<input class="sim-in" data-card="${idx}" data-k="${c.k}" inputmode="decimal" placeholder="0" autocomplete="off"></label>`).join('')}</div>
+          <div class="sim-grid">${pendentes.map(c => `<label>${esc(c.nome)}<input class="sim-in" data-card="${idx}" data-k="${c.k}" inputmode="decimal" placeholder="0" autocomplete="off"></label>`).join('')}</div>
           <div class="sim-out" id="sim-out-${idx}"></div></details>`;
       }
+      const lista = (arr, cl) => arr.length ? `<ul class="${cl}">${arr.map(a => `<li>${a}</li>`).join('')}</ul>` : '';
+      const caixaAlerta = arr => arr.length ? `<div class="alertas" role="alert"><div class="al-tit">⚠ Alertas</div><ul>${arr.map(a => `<li>${a}</li>`).join('')}</ul></div>` : '';
+      const cab = `<h2>${esc(x.disciplina)}</h2><div class="meta">Semestre ${esc(x.semestre)}, turma ${esc(x.turma)}</div><div class="sit"><span class="badge ${cls}">${txt}</span></div>`;
 
-      return `
-      <article class="panel disc">
-        <h2>${esc(x.disciplina)}</h2>
-        <div class="meta">Semestre ${esc(x.semestre)}, turma ${esc(x.turma)}</div>
-        <div class="sit"><span class="badge ${cls}">${txt}</span></div>
-        ${avisoProf}
-        ${alertas.length ? `<div class="alertas" role="alert"><div class="al-tit">⚠ Alertas</div><ul>${alertas.map(a => `<li>${a}</li>`).join('')}</ul></div>` : ''}
-        ${jornada}
-        <div class="gauges">${gMedia}${gFreq}</div>
-        ${fr ? _historico(x, idx) : ''}
-        ${avisos.length ? `<ul class="avisos">${avisos.map(a => `<li>${a}</li>`).join('')}</ul>` : ''}
-        ${cal}
-        <div class="grades">${blocos}</div>
-        <div class="calc">${linhas.map(([rot, k]) => `<div><span>${esc(rot)}</span><span>${n2(x[k])}</span></div>`).join('')}</div>
-        ${sim}
-        <p class="note">${parcial ? `Média parcial: ${total - (x.entregas ?? total)} avaliação(ões) ainda não lançada(s) contam como zero. ` : ''}Cálculo: ${formula.map(esc).join(' · ')}.</p>
-        ${fr ? `<p class="note">Frequência conforme o mapa do SIGAA importado em ${new Date(fr.importadoEm).toLocaleDateString('pt-BR')}. O registro oficial é o do SIGAA.</p>` : ''}
-      </article>`;
-    }).join('');
+      D.push({ idx, sigla, nomeD, x, cls, txt, novos, freqNova, avisoNovo, avisoProf, alertasNota, alertasFreq, agenda,
+        card: `<article class="panel dcard">
+          <div class="dc-top"><div class="dc-id"><span class="dc-sigla">${sigla} · turma ${esc(x.turma)}</span><h2>${nomeD}</h2></div><span class="badge ${cls}">${txt}</span></div>
+          <div class="dc-stats">
+            <button class="stat" type="button" data-ir="notas" data-i="${idx}"><span class="st-k">${parcial ? 'Média parcial' : 'Média final'}</span>
+              <span class="st-v" style="color:${corMF}">${n2(x.MF)}</span><span class="st-bar"><i style="width:${Math.max(0, Math.min(100, x.MF * 10))}%;background:${corMF}"></i><b style="left:60%"></b></span>
+              <span class="st-s">mín. 6,0 · ${x.entregas ?? 0} de ${total}${novos.length ? ' · <em class="novo">novo</em>' : ''}</span></button>
+            <button class="stat" type="button" data-ir="presenca" data-i="${idx}"><span class="st-k">Presença</span>
+              ${fr ? `<span class="st-v" style="color:${corF}">${h1(pres)}%</span><span class="st-bar"><i style="width:${Math.max(0, Math.min(100, pres))}%;background:${corF}"></i><b style="left:75%"></b></span>
+              <span class="st-s">mín. 75% · ${x.hAula ? _aulas(fr.faltasH / x.hAula) : h1(fr.faltasH) + ' h'} de falta</span>`
+                   : `<span class="st-v st-nd">—</span><span class="st-s">ainda não lançada</span>`}</button>
+          </div>
+          ${jornada}
+        </article>`,
+        notas: `<article class="panel disc">${cab}${caixaAlerta(alertasNota)}
+          <div class="g-um">${gMedia}</div>
+          ${lista(avisosNota, 'avisos')}
+          <div class="grades">${blocos}</div>
+          <div class="calc">${linhas.map(([rot, k]) => `<div><span>${esc(rot)}</span><span>${n2(x[k])}</span></div>`).join('')}</div>
+          ${sim}
+          <p class="note">${parcial ? `Média parcial: ${total - (x.entregas ?? total)} avaliação(ões) ainda não lançada(s) contam como zero. ` : ''}Cálculo: ${formula.map(esc).join(' · ')}.</p>
+        </article>`,
+        presenca: `<article class="panel disc">${cab}${caixaAlerta(alertasFreq)}
+          ${fr ? `<div class="g-um">${gFreq}</div>${lista(avisosFreq, 'avisos')}${_historico(x, idx)}
+            <p class="note">Frequência conforme o mapa do SIGAA importado em ${new Date(fr.importadoEm).toLocaleDateString('pt-BR')}. O registro oficial é o do SIGAA.</p>`
+               : `<div class="vazio-msg">A frequência desta disciplina ainda não foi lançada pelo professor.</div>`}
+        </article>`
+      });
+    });
 
-    $('res').innerHTML = (novidades.length ? `<div class="panel novidades"><b>Novidades desde sua última visita:</b> ${novidades.join(' · ')}.</div>` : '') +
-      (html || '<div class="panel">Nenhuma disciplina publicada para esta matrícula.</div>');
+    // ── Início ──
+    const alertasTodos = D.flatMap(p => [...p.alertasNota, ...p.alertasFreq].map(a => (D.length > 1 ? `<span class="tag">${p.sigla}</span> ` : '') + a));
+    $('ini-novidades').innerHTML = novidades.length ? `<div class="panel novidades"><b>Novidades desde sua última visita:</b> ${novidades.join(' · ')}.</div>` : '';
+    $('ini-avisos').innerHTML = D.map(p => p.avisoProf).filter(Boolean).map(a => `<div class="panel pa">${a}</div>`).join('');
+    $('ini-alertas').innerHTML = alertasTodos.length ? `<div class="panel pa"><div class="alertas" role="alert"><div class="al-tit">⚠ Alertas</div><ul>${alertasTodos.map(a => `<li>${a}</li>`).join('')}</ul></div></div>` : '';
+    $('ini-discs').innerHTML = D.length ? `<h2 class="sec">Suas disciplinas</h2>${D.map(p => p.card).join('')}`
+      : '<div class="panel">Nenhuma disciplina publicada para esta matrícula.</div>';
+
+    // ── Notas e Presença: um painel por disciplina, com seletor quando houver mais de uma ──
+    const chips = D.length > 1 ? `<div class="chips" role="group" aria-label="Disciplina">${D.map(p => `<button type="button" class="chip" data-sel="${p.idx}">${p.sigla}</button>`).join('')}</div>` : '';
+    $('tela-notas').innerHTML = chips + D.map(p => `<div data-disc="${p.idx}">${p.notas}</div>`).join('');
+    $('tela-presenca').innerHTML = chips + D.map(p => `<div data-disc="${p.idx}">${p.presenca}</div>`).join('');
+    _selDisc(D.length && D.some(p => p.idx === _discSel) ? _discSel : (D[0] ? D[0].idx : 0));
+
+    // ── Agenda: todas as disciplinas numa lista só ──
+    const itens = D.flatMap(p => p.agenda), porData = (a, b) => a.data < b.data ? -1 : a.data > b.data ? 1 : 0;
+    const grupoAg = (tit, arr, cl, texto) => arr.length ? `<div class="panel ag"><h3>${tit}</h3><ul class="cal">${arr.map(i =>
+      `<li class="${cl(i)}"><span><span class="tag">${i.sigla}</span> ${esc(i.nome)}</span><span>${texto(i)}</span></li>`).join('')}</ul></div>` : '';
+    const atr = itens.filter(i => i.tipo === 'atraso').sort(porData), prx = itens.filter(i => i.tipo === 'proxima').sort(porData);
+    const agu = itens.filter(i => i.tipo === 'aguardando').sort(porData), sd = itens.filter(i => i.tipo === 'semdata');
+    $('tela-agenda').innerHTML = (atr.length + prx.length + agu.length + sd.length)
+      ? grupoAg('Atrasadas', atr, () => 'atraso', i => `${_dBR(i.data)} · ${i.q.txt}, sem nota`) +
+        grupoAg('Próximas avaliações', prx, i => i.q.n <= 3 ? 'perto' : '', i => `${_dBR(i.data)} · ${i.q.txt}`) +
+        grupoAg('Aguardando lançamento', agu, () => 'passou', i => `${_dBR(i.data)} · ${i.q.txt}`) +
+        grupoAg('Sem data definida', sd, () => 'passou', () => 'data a definir') +
+        (atr.length ? '<p class="note">Avaliação atrasada: a turma já tem nota e você ainda não. Converse com o professor para regularizar.</p>' : '')
+      : '<div class="panel vazio-msg">Nenhuma avaliação pendente. Quando o professor cadastrar o calendário, as datas aparecem aqui.</div>';
+
+    // ── indicadores na barra ──
+    const urg = atr.length + prx.filter(i => i.q.n <= 3).length;
+    $('cnt-agenda').textContent = urg; $('cnt-agenda').hidden = !urg;
+    $('dot-inicio').hidden = !(novidades.length || alertasTodos.length);
+    $('dot-notas').hidden = !D.some(p => p.novos.length || p.alertasNota.length);
+    $('dot-presenca').hidden = !D.some(p => p.freqNova || p.alertasFreq.length);
+
     _sims.forEach((s, i) => { if (s) _simular(i); });
     try { localStorage.setItem(chave, JSON.stringify(novoVisto)); } catch (e) {}
     $('sub').textContent = `Matrícula ${d.matricula}`;
     const h = new Date().getHours(), nome = (d.disciplinas || []).map(x => x.primeiroNome).find(Boolean);
     $('saud').textContent = `${h >= 5 && h < 12 ? 'Bom dia' : h >= 12 && h < 18 ? 'Boa tarde' : 'Boa noite'}${nome ? ', ' + nome : ''}!`;
     $('saud').hidden = false;
-    $('upd').textContent = (_doCache ? 'Sem internet: mostrando a última versão salva neste celular. ' : '') +
-      (atualizado ? `Notas publicadas em ${new Date(atualizado).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })}` : '');
+    const pub = atualizado ? `Notas publicadas em ${new Date(atualizado).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })}` : '';
+    $('upd').textContent = (_doCache ? 'Sem internet: mostrando a última versão salva neste celular. ' : '') + pub;
+    $('upd-ini').textContent = _doCache ? 'Sem internet: mostrando a última versão salva neste celular.' : pub;
+    $('upd-ini').className = 'upd-ini' + (_doCache ? ' off' : '');
+    document.body.classList.add('app');
     $('v-login').hidden = true; $('v-res').hidden = false;
-    window.scrollTo(0, 0);
+    irPara(_jaEntrou ? _tela : (_telaInicial || 'inicio'), { substituir: true });
+    _jaEntrou = true;
+  }
+  let _jaEntrou = false;
+  function _renderLembrar() {
+    const el = $('lembrar-status'); if (!el) return;
+    let lembrado = false; try { lembrado = !!localStorage.getItem('portal_cred'); } catch (e) {}
+    el.innerHTML = lembrado ? '<span>Este celular abre seu portal direto, sem digitar o código.</span><button class="ghost" type="button" id="btn-esquecer">Esquecer neste celular</button>'
+      : '<span>Para abrir direto neste celular, sem digitar o código:</span><button class="ghost" type="button" id="btn-lembrar">Lembrar neste celular</button>';
+    const b1 = $('btn-esquecer'), b2 = $('btn-lembrar');
+    if (b1) b1.onclick = () => { try { localStorage.removeItem('portal_cred'); } catch (e) {} $('lembrar').checked = false; _renderLembrar(); };
+    if (b2) b2.onclick = () => { try { localStorage.setItem('portal_cred', JSON.stringify({ m: _cred.mat, c: _cred.cod })); } catch (e) {} $('lembrar').checked = true; _renderLembrar(); };
   }
 
   function _simular(i) {
@@ -588,9 +793,6 @@
       : `Média final simulada: <b style="color:${atinge ? 'var(--ok)' : 'var(--bad)'}">${n2(mf)}</b> · ${atinge ? 'atinge 6,0' : 'abaixo de 6,0'}<br><small>A simulação não considera a frequência.</small>`;
   }
   document.addEventListener('input', e => { if (e.target.classList && e.target.classList.contains('sim-in')) _simular(+e.target.dataset.card); });
-  const _abrirHist = el => { const h = document.getElementById('hist-' + el.dataset.hist); if (h) { h.hidden = !h.hidden; if (!h.hidden) h.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } };
-  document.addEventListener('click', e => { const g = e.target.closest && e.target.closest('[data-hist]'); if (g) _abrirHist(g); });
-  document.addEventListener('keydown', e => { const g = e.target.closest && e.target.closest('[data-hist]'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); _abrirHist(g); } });
 
   // ── Chamada da aula prática ──
   function _agoraLocal() {
@@ -615,7 +817,7 @@
       ${ch.comQR ? `<button class="primary" type="button" id="ch-btn-${i}">Registrar presença</button>`
         : `<div class="ch-instr">📷 Para registrar presença, escaneie o QR exibido pelo professor na aula.</div>`}
       <div class="ch-msg" id="ch-msg-${i}" role="status" aria-live="polite"></div></div>`).join('');
-    $('res').prepend(box);
+    $('ini-chamada').appendChild(box);
     _chamadas.forEach((ch, i) => { const b = $('ch-btn-' + i); if (b) b.onclick = () => _registrarPresenca(i); });
     _tempoChamada(); clearInterval(window._relogioCh); window._relogioCh = setInterval(_tempoChamada, 30000);
   }
@@ -668,16 +870,22 @@
       if (k === 'classroom') { if (salas.length) itens.push(...salas); else if (lk && ok(lk.classroom)) itens.push([k, t, s, ok(lk.classroom)]); }
       else if (lk && ok(lk[k])) itens.push([k, t, s, ok(lk[k])]);
     });
+    const mini = $('ini-links');
+    if (mini) mini.innerHTML = itens.length ? `<h2 class="sec">Acesso rápido</h2><div class="lkm-row">${itens.map(([k, t, s, u]) =>
+      `<a class="lkm lkm-${k}" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${_ICONES[k]}<span>${esc(k === 'classroom' ? (s.includes('turma') ? 'Classroom ' + s.split(' · ')[0] : 'Classroom') : k === 'whatsapp' ? 'WhatsApp' : t)}</span></a>`).join('')}</div>` : '';
     box.innerHTML = itens.length ? `<div class="panel links"><h3>Acesso rápido</h3><div class="lk-grid">${itens.map(([k, t, s, u]) =>
       `<a class="lk lk-${k}" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${_ICONES[k]}<span class="lk-txt"><b>${esc(t)}</b><small>${esc(s)}</small></span><span class="lk-seta" aria-hidden="true">›</span></a>`).join('')}</div></div>` : '';
   }
 
   function sair() {
     if ($('links-uteis')) $('links-uteis').innerHTML = '';
+    ['ini-chamada', 'ini-novidades', 'ini-avisos', 'ini-alertas', 'ini-discs', 'ini-links', 'tela-notas', 'tela-presenca', 'tela-agenda'].forEach(i => { $(i).innerHTML = ''; });
+    document.body.classList.remove('app'); _jaEntrou = false;
+    history.replaceState(null, '', location.pathname + location.search);
     $('saud').hidden = true; $('saud').textContent = '';
     try { localStorage.removeItem('portal_cred'); } catch (e) {}
     $('lembrar').checked = false;
-    $('res').innerHTML = ''; $('mat').value = ''; $('cod').value = ''; $('msg').textContent = '';
+    $('mat').value = ''; $('cod').value = ''; $('msg').textContent = '';
     $('sub').textContent = 'Portal do Aluno · Prof. Hugo José Ribeiro · EECA/UFG';
     $('v-res').hidden = true; $('v-login').hidden = false;
   }
