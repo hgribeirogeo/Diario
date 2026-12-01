@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
 <title>DiárioProf — UFG/EECA</title>
+<script>// v3.3: o app do professor tem escopo ./index (o portal do aluno fica fora dele); /Diario/ passa a ser /Diario/index.html, sem recarregar
+try { if (/\/$/.test(location.pathname) && /^https?:$/.test(location.protocol)) history.replaceState(history.state, '', location.pathname + 'index.html' + location.search + location.hash); } catch (e) {}</script>
 <script>try { if (localStorage.getItem('diariotheme') === 'light') document.documentElement.setAttribute('data-theme', 'light'); } catch (e) {}</script>
 <meta name="theme-color" id="metaTheme" content="#181c27">
 <link rel="manifest" href="manifest.json">

@@ -189,6 +189,22 @@
   .g-acesso { margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: var(--field); font-size: .92rem; }
   .g-acesso b { font-variant-numeric: tabular-nums; letter-spacing: .04em; }
   .g-ok { margin-top: 24px; font-weight: 700; color: var(--ok); font-size: 1.1rem; }
+  /* v3.3: espera da liberação do Chrome, "Abrir no Chrome" e app já instalado */
+  .btn-inst[disabled] { cursor: progress; opacity: .9; }
+  .btn-inst .spin { width: 26px; height: 26px; border-radius: 50%; border: 3px solid #ffffff55; border-top-color: #fff; flex-shrink: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .btn-inst .spin { animation: gira .9s linear infinite; } @keyframes gira { to { transform: rotate(360deg); } }
+    .btn-inst.pronto { animation: pulsa 1.4s ease-in-out infinite; }
+    @keyframes pulsa { 0%, 100% { box-shadow: 0 10px 28px #1e7f4f47; } 50% { box-shadow: 0 0 0 8px #1e7f4f33, 0 10px 28px #1e7f4f47; } }
+  }
+  .btn-inst.pronto { background: var(--ok); }
+  .g-espera { margin-top: 20px; font-size: .98rem; }
+  .g-espera b { font-variant-numeric: tabular-nums; }
+  .g-espera small { display: block; margin-top: 6px; color: var(--soft); font-size: .86rem; }
+  .g-chrome { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; margin: 4px 0 2px; padding: 14px; min-height: 56px;
+              font: inherit; font-weight: 700; font-size: 1.08rem; color: var(--blue); background: var(--paper); border: 2px solid var(--blue); border-radius: 14px; text-decoration: none; }
+  .g-chrome svg { width: 24px; height: 24px; }
+  .g-sep { margin: 16px 0 4px; font-weight: 700; }
 
   /* ══ v3.2: painel do Início ══ */
   .kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; }
@@ -402,7 +418,7 @@
     <h1 id="g-tit">Boas-vindas!</h1>
     <p class="g-sub">Este é o seu portal de notas do Prof. Hugo.</p>
     <button class="btn-inst" type="button" id="btn-instalar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3M10 18.5h4"/></svg>Instalar no celular</button>
-    <p class="g-dica">Instale no celular para ter acesso rápido às atualizações.</p>
+    <p class="g-dica" id="g-dica">Instale no celular para ter acesso rápido às atualizações.</p>
     <div id="g-ajuda" aria-live="polite"></div>
   </section>
 
@@ -1088,11 +1104,56 @@
     document.body.classList.add('gate-on');
     $('v-login').hidden = true; $('v-res').hidden = true; $('v-invalido').hidden = true; $('v-instalar').hidden = false;
     $('g-tit').textContent = _gNome ? `Olá, ${_gNome}!` : 'Boas-vindas!';
+    _conferirInstalado();
+  }
+  // v3.3: app já instalado neste celular (Chrome/Android, via related_applications do manifesto): só orienta a abrir pelo ícone
+  let _conferido = false;
+  function _conferirInstalado() {
+    if (_conferido || !navigator.getInstalledRelatedApps) return; _conferido = true;
+    navigator.getInstalledRelatedApps().then(l => { if (l && l.length) _jaInstalado(); }).catch(() => {});
+  }
+  function _jaInstalado() {
+    _fimEspera(null);
+    $('btn-instalar').hidden = true; $('g-dica').hidden = true;
+    $('g-ajuda').innerHTML = '<p class="g-ok">✓ O app <b>Minhas notas</b> já está instalado neste celular. Abra pelo ícone na tela inicial.</p>';
+  }
+  // ── v3.3: o Chrome só libera a instalação pelo botão depois de um toque na página e ~30 s com ela aberta ──
+  const ESPERA_S = 35;
+  const _ICO_INST = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3M10 18.5h4"/></svg>';
+  const _ICO_CHROME = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="3.6"/><path d="M12 8.4h8.6M8.9 13.8 4.6 6.4M15.1 13.8l-4.3 7.6"/></svg>';
+  let _espera = null, _recusou = false;
+  function _botao(txt, estado) {
+    const b = $('btn-instalar');
+    b.disabled = estado === 'esperando'; b.classList.toggle('pronto', estado === 'pronto');
+    b.innerHTML = (estado === 'esperando' ? '<span class="spin" aria-hidden="true"></span>' : _ICO_INST) + txt;
+  }
+  function _esperar() {
+    let resta = ESPERA_S;
+    _botao('Preparando a instalação…', 'esperando');
+    $('g-ajuda').innerHTML = `<p class="g-espera">Mantenha esta tela aberta: o Chrome libera a instalação em até <b id="g-seg">${resta}</b> segundos.
+      <small>Com pressa? Menu <b>⋮</b> do Chrome → <b>Instalar app</b>.</small></p>`;
+    _espera = setInterval(() => {
+      resta--; const el = $('g-seg'); if (el) el.textContent = Math.max(0, resta);
+      if (resta <= 0) _fimEspera(false);
+    }, 1000);
+  }
+  // ok = true: o Chrome liberou · false: não liberou no tempo · null: só encerra a espera
+  function _fimEspera(ok) {
+    if (!_espera) return;
+    clearInterval(_espera); _espera = null;
+    if (ok) { _botao('Toque para concluir a instalação', 'pronto'); $('g-ajuda').innerHTML = '<p class="g-ok">Pronto! Toque no botão verde para instalar.</p>'; }
+    else if (ok === false) { _botao('Instalar no celular'); $('g-ajuda').innerHTML = _passosHTML(true); }
+    else _botao('Instalar no celular');
+  }
+  // Abre o mesmo endereço no Chrome (sai do navegador interno do Gmail, WhatsApp, Instagram...)
+  function _intentChrome() {
+    const alvo = location.host + location.pathname + location.search;
+    return `intent://${alvo}#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent('https://' + alvo)};end`;
   }
   function _guardarAcesso() {   // instalar é um gesto de "este celular é meu": o acesso passa a ser lembrado
     try { if (_cred) { localStorage.setItem('portal_cred', JSON.stringify({ m: _cred.mat, c: _cred.cod })); $('lembrar').checked = true; } } catch (e) {}
   }
-  function _passosHTML() {
+  function _passosHTML(semBotao) {
     const fim = '<p class="g-obs">Não conseguiu? Abra o mesmo link no computador ou fale com o professor.</p>';
     if (_ios || _ipad) return `<div class="g-passos"><b>Para instalar no iPhone:</b><ol>
         ${_inApp ? '<li>Abra este link no <b>Safari</b> (no menu do app, <b>Abrir no navegador</b>).</li>' : ''}
@@ -1100,22 +1161,29 @@
         <li>Escolha <b>Adicionar à Tela de Início</b> e toque em <b>Adicionar</b>.</li>
         <li>Abra pelo ícone <b>Minhas notas</b>. Se o app pedir, digite sua matrícula e o código (só na primeira vez).</li></ol>
         ${_cred ? `<div class="g-acesso">Tenha à mão: matrícula <b>${esc(_cred.mat)}</b> · código <b>${esc(_cred.cod)}</b></div>` : ''}${fim}</div>`;
-    return `<div class="g-passos"><b>Para instalar:</b><ol>
-        ${_inApp ? '<li>Toque no menu <b>⋮</b> e escolha <b>Abrir no Chrome</b>.</li>' : ''}
-        <li>No Chrome, toque no menu <b>⋮</b> (canto de cima, à direita).</li>
-        <li>Escolha <b>Instalar app</b> (ou <b>Adicionar à tela inicial</b>) e confirme.</li>
+    const chrome = _inApp || semBotao;
+    return `<div class="g-passos">${chrome ? `<a class="g-chrome" id="g-chrome" href="${esc(_intentChrome())}">${_ICO_CHROME}Abrir no Chrome</a>
+        <p class="g-obs" style="margin-top:6px">${_inApp ? 'O link abriu dentro de outro app (Gmail, WhatsApp, Instagram), que não instala aplicativos. Abra no Chrome e toque em <b>Instalar no celular</b> de novo.'
+          : 'Se o link abriu dentro do Gmail ou do WhatsApp, abra no Chrome e toque em <b>Instalar no celular</b> de novo.'}</p>
+        <p class="g-sep">${_inApp ? 'Já está no Chrome? Instale pelo menu:' : 'Ou instale pelo menu do Chrome:'}</p>` : '<b>Para instalar pelo menu do Chrome:</b>'}<ol>
+        <li>Toque no menu <b>⋮</b> (canto de cima, à direita).</li>
+        <li>Escolha <b>Instalar app</b> (ou <b>Adicionar à tela inicial</b> → <b>Instalar</b>) e confirme.</li>
         <li>Abra pelo ícone <b>Minhas notas</b> na tela inicial.</li></ol>
-        <p class="g-obs">${_inApp ? '' : 'Se o link abriu dentro do Gmail ou do WhatsApp e não aparece "Instalar app", use antes ⋮ → Abrir no Chrome. '}Se o app já estiver instalado, é só abrir pelo ícone.</p>${fim}</div>`;
+        ${chrome && _cred ? `<div class="g-acesso">Se o app pedir: matrícula <b>${esc(_cred.mat)}</b> · código <b>${esc(_cred.cod)}</b></div>` : ''}
+        <p class="g-obs">Se o app já estiver instalado, é só abrir pelo ícone.</p>${fim}</div>`;
   }
   $('btn-instalar').addEventListener('click', async () => {
     _guardarAcesso();
     if (_pedido) {
       const p = _pedido; _pedido = null; let r = null;
       try { p.prompt(); r = await p.userChoice; } catch (e) {}
-      if (r && r.outcome === 'accepted') { $('g-ajuda').innerHTML = '<p class="g-ok">Instalando… Em instantes o ícone <b>Minhas notas</b> aparece na tela inicial.</p>'; return; }
-      if (r && r.outcome === 'dismissed') return;   // recusou: o botão continua ali
+      if (r && r.outcome === 'accepted') { _botao('Instalar no celular'); $('g-ajuda').innerHTML = '<p class="g-ok">Instalando… Em instantes o ícone <b>Minhas notas</b> aparece na tela inicial.</p>'; return; }
+      if (r && r.outcome === 'dismissed') { _recusou = true; _botao('Instalar no celular'); $('g-ajuda').innerHTML = ''; return; }   // recusou: o botão continua ali
     }
-    $('g-ajuda').innerHTML = _passosHTML();
+    if (_espera) return;
+    // Chrome do Android: espera a liberação (o próprio toque conta para o Chrome). Recusou antes, outro app ou iPhone: passos.
+    if (_android && !_inApp && !_recusou) { _esperar(); return; }
+    $('g-ajuda').innerHTML = _passosHTML(false);
   });
   function _renderInstalar() {
     const box = $('instalar-box');
@@ -1130,13 +1198,13 @@
     if (_android) { box.hidden = false; box.innerHTML = '<span>Para ter suas notas na tela inicial: menu <b>⋮</b> do Chrome → <b>Instalar app</b>.</span>'; return; }
     box.hidden = true;
   }
-  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); _pedido = e; _renderInstalar(); });
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); _pedido = e; _fimEspera(true); _renderInstalar(); });
   window.addEventListener('appinstalled', () => {
     _pedido = null;
     // Instalar é um gesto de "este celular é meu": o acesso validado passa a ser lembrado
     if (!$('v-res').hidden || !$('v-instalar').hidden) _guardarAcesso();
     if (!$('v-instalar').hidden) {
-      $('btn-instalar').hidden = true;
+      _fimEspera(null); $('btn-instalar').hidden = true;
       $('g-ajuda').innerHTML = '<p class="g-ok">✓ Instalado! Abra pelo ícone <b>Minhas notas</b> na tela inicial do celular.</p>';
     }
     _renderInstalar(); _renderLembrar();
