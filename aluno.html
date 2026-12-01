@@ -167,6 +167,14 @@
   .al-tit { font-weight: 700; color: var(--bad); margin-bottom: 4px; }
   .alertas ul { margin: 0 0 0 18px; font-size: .9rem; } .alertas li + li { margin-top: 6px; }
   .cal li.atraso span:last-child { color: var(--bad); font-weight: 700; }
+  .bv { border: 2px solid var(--blue); margin-top: 12px; }
+  .bv h2 { font-size: 1.2rem; line-height: 1.3; }
+  .bv-sec { margin-top: 16px; }
+  .bv-sec h3 { font-size: .95rem; margin-bottom: 6px; }
+  .bv-btn { margin-top: 4px; }
+  .bv-passos, .bv-tour { margin: 0 0 0 20px; font-size: .92rem; }
+  .bv-passos li + li, .bv-tour li + li { margin-top: 4px; }
+  .bv-ok { color: var(--ok); font-weight: 700; font-size: .92rem; }
   .jornada { display: flex; gap: 12px; align-items: center; margin-top: 12px; padding: 10px 12px; background: var(--field); border: 1px solid var(--line); border-radius: 12px; }
   .anel { width: 64px; height: 64px; flex-shrink: 0; }
   .anel-txt { font-size: 15px; font-weight: 700; fill: var(--ink); }
@@ -344,6 +352,7 @@
     <div id="res">
       <section class="tela" data-tela="inicio" id="tela-inicio">
         <div id="ini-chamada"></div>
+        <div id="ini-boasvindas"></div>
         <div id="ini-novidades"></div>
         <div id="ini-avisos"></div>
         <div id="ini-alertas"></div>
@@ -461,6 +470,7 @@
       _renderLinks(arq.links, dados);
       _renderChamada(dados);
       _renderLembrar();
+      _renderBoasVindas(dados);
       try {
         if ($('lembrar').checked) localStorage.setItem('portal_cred', JSON.stringify({ m: mat, c: cod }));
         else localStorage.removeItem('portal_cred');
@@ -894,7 +904,50 @@
   let _pedido = null;
   const _standalone = () => window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
   const _ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  // ── Boas-vindas no primeiro acesso deste aparelho (v3.1): instalar, lembrar e conhecer as telas ──
+  const _android = /android/i.test(navigator.userAgent);
+  let _bvNome = '';
+  function _bvVisto() { try { return localStorage.getItem('portal_bv_ok') === '1'; } catch (e) { return false; } }
+  function _bvInstalarHTML() {
+    if (_standalone()) return '<p class="bv-ok">✓ O portal já está instalado neste aparelho.</p>';
+    if (_pedido) return '<button class="primary bv-btn" type="button" id="bv-inst">Instalar no celular</button><p class="note">O portal ganha um ícone na tela inicial e abre direto nas suas notas.</p>';
+    if (_ios) return '<ol class="bv-passos"><li>Toque em <b>Compartilhar</b> (o quadrado com a seta, na barra do Safari).</li><li>Escolha <b>Adicionar à Tela de Início</b>.</li><li>Toque em <b>Adicionar</b>.</li></ol>';
+    if (_android) return '<ol class="bv-passos"><li>Toque no menu <b>⋮</b> do Chrome, no canto de cima.</li><li>Escolha <b>Instalar app</b> (ou <b>Adicionar à tela inicial</b>).</li><li>Confirme em <b>Instalar</b>.</li></ol>';
+    return '<p class="note">No computador, use o ícone de instalar na barra de endereço do Chrome ou do Edge. No celular, abra este link no Chrome (Android) ou no Safari (iPhone).</p>';
+  }
+  function _bvLembrarHTML() {
+    let lembrado = false; try { lembrado = !!localStorage.getItem('portal_cred'); } catch (e) {}
+    return lembrado ? '<p class="bv-ok">✓ Este celular já abre seu portal direto, sem digitar o código.</p>'
+      : '<button class="ghost" type="button" id="bv-lembrar">Lembrar neste celular</button><span class="note"> Só no seu próprio celular.</span>';
+  }
+  function _renderBoasVindas(d) {
+    const box = $('ini-boasvindas'); if (!box) return;
+    if (d) _bvNome = ((d.disciplinas || []).map(x => x.primeiroNome).find(Boolean)) || '';
+    if (_bvVisto()) { box.innerHTML = ''; return; }
+    box.innerHTML = `<div class="panel bv" role="region" aria-label="Boas-vindas">
+      <h2>Bem-vindo ao seu portal${_bvNome ? ', ' + esc(_bvNome) : ''}!</h2>
+      <p class="note">Aqui você acompanha notas, presença e prazos das disciplinas do Prof. Hugo.</p>
+      <div class="bv-sec"><h3>1. Instale no celular</h3><div id="bv-inst-box">${_bvInstalarHTML()}</div></div>
+      <div class="bv-sec"><h3>2. Ou só lembre o acesso</h3><div id="bv-lembrar-box">${_bvLembrarHTML()}</div></div>
+      <div class="bv-sec"><h3>3. Conheça as telas</h3><ul class="bv-tour">
+        <li><b>Início</b>: avisos, alertas e o resumo de cada disciplina.</li>
+        <li><b>Notas</b>: suas notas, quanto falta para 6 e o simulador.</li>
+        <li><b>Presença</b>: faltas em aulas e o histórico de cada aula.</li>
+        <li><b>Agenda</b>: próximas avaliações e entregas atrasadas.</li>
+        <li><b>Mais</b>: SIGAA, Classroom, WhatsApp do professor e Sair.</li></ul></div>
+      <button class="primary" type="button" id="bv-ok">Entendi</button></div>`;
+    _bvLigar();
+  }
+  function _bvLigar() {
+    const bi = $('bv-inst'); if (bi) bi.onclick = async () => { if (!_pedido) return; _pedido.prompt(); try { await _pedido.userChoice; } catch (e) {} _pedido = null; _renderInstalar(); };
+    const bl = $('bv-lembrar'); if (bl) bl.onclick = () => {
+      try { localStorage.setItem('portal_cred', JSON.stringify({ m: _cred.mat, c: _cred.cod })); } catch (e) {}
+      $('lembrar').checked = true; $('bv-lembrar-box').innerHTML = _bvLembrarHTML(); _renderLembrar(); };
+    const ok = $('bv-ok'); if (ok) ok.onclick = () => { try { localStorage.setItem('portal_bv_ok', '1'); } catch (e) {} $('ini-boasvindas').innerHTML = ''; };
+  }
   function _renderInstalar() {
+    const bvi = $('bv-inst-box'); if (bvi) { bvi.innerHTML = _bvInstalarHTML(); _bvLigar(); }
+    const bvl = $('bv-lembrar-box'); if (bvl) { bvl.innerHTML = _bvLembrarHTML(); _bvLigar(); }
     const box = $('instalar-box');
     if (_standalone()) { box.hidden = true; return; }
     if (_pedido) {
@@ -904,6 +957,7 @@
       return;
     }
     if (_ios) { box.hidden = false; box.innerHTML = '<span>Para ter suas notas na tela inicial: toque em <b>Compartilhar</b> e depois em <b>Adicionar à Tela de Início</b>.</span>'; return; }
+    if (_android) { box.hidden = false; box.innerHTML = '<span>Para ter suas notas na tela inicial: menu <b>⋮</b> do Chrome → <b>Instalar app</b>.</span>'; return; }
     box.hidden = true;
   }
   window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); _pedido = e; _renderInstalar(); });
@@ -916,6 +970,7 @@
         $('lembrar').checked = true;
       }
     } catch (e) {}
+    _renderInstalar(); _renderLembrar();   // boas-vindas e tela Mais mostram o acesso já lembrado
   });
   if ('serviceWorker' in navigator && window.isSecureContext) {
     navigator.serviceWorker.register('./sw-aluno.js', { scope: './aluno' }).catch(() => {});
