@@ -589,10 +589,6 @@ try { if (/\/$/.test(location.pathname) && /^https?:$/.test(location.protocol)) 
     <div id="capa-aviso-sync"></div>
     <div class="capa-section-title" id="capa-sem-label">Disciplinas — 2026.2</div>
     <div class="disc-grid" id="disc-grid"></div>
-<div class="capa-section-title" style="margin-top:28px">Pós-graduação</div>
-<div class="disc-grid"><div class="disc-card" onclick="document.getElementById('epalic-disciplinas').hidden=!document.getElementById('epalic-disciplinas').hidden" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}"><div class="dc-codigo">EPALIC · Pós-graduação</div><div class="dc-nome">Perícia, Auditoria e Licenciamento Ambiental</div><div class="dc-stats"><div class="dc-stat"><div class="v">Multi</div><div class="l">Turmas</div></div><div class="dc-stat"><div class="v">3</div><div class="l">Disciplinas</div></div></div></div></div>
-<div id="epalic-disciplinas" hidden><div class="disc-grid" id="epalic-grid"></div><button class="btn btn-ghost" onclick="epalicAbrir('')">Painel consolidado EPALIC</button></div>
-<script src="epalic-link.js"></script><script>document.getElementById('epalic-grid').replaceChildren(...EPALIC_DISC.map(d=>{const b=document.createElement('button');b.className='disc-card';b.style.textAlign='left';const c=document.createElement('div');c.className='dc-codigo';c.textContent=d[0];const n=document.createElement('div');n.className='dc-nome';n.textContent=d[1];b.append(c,n);b.onclick=()=>epalicAbrir(d[0]);return b}));</script>
   </div>
 </div>
 
@@ -2073,7 +2069,7 @@ function renderCapa() {
   renderAvisoSync();
   const grid = document.getElementById('disc-grid');
   const label = document.getElementById('capa-sem-label');
-  label.textContent = `Graduação — ${ctx.ano}.${ctx.semestre}`;
+  label.textContent = `Disciplinas — ${ctx.ano}.${ctx.semestre}`;
 
   grid.innerHTML = '';
 

@@ -2,7 +2,7 @@
 // Página: rede primeiro (o deploy novo chega sempre que houver internet; o cache só serve sem conexão).
 // Arquivos locais e bibliotecas do cdnjs com versão fixa: cache primeiro.
 // Demais domínios (API do GitHub, Gist, fontes): direto, sem cache.
-const VERSAO = 'diarioprof-v2-epalic';
+const VERSAO = 'diarioprof-v1';
 const LOCAIS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 const CDN = 'https://cdnjs.cloudflare.com/ajax/libs/';
 
@@ -22,7 +22,6 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  if (url.pathname.endsWith('/epalic-link.js')) { e.respondWith(fetch(req, {cache:'no-store'})); return; }
   if (req.mode === 'navigate') {
     e.respondWith(fetch(req).then(r => guardar(req, r)).catch(() =>
       caches.match(req, { ignoreSearch: true })
