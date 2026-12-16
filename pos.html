@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Avaliações — Pós EPALIC</title>
+<link rel="manifest" href="pos.webmanifest">
+<meta name="theme-color" content="#1F5FAE">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Avaliações">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #EEF2F5; --paper: #FFFFFF; --ink: #13243A; --soft: #5B6B7E; --line: #D5DDE5;
+    --blue: #1F5FAE; --ok: #1E7F4F; --bad: #B3261E; --pend: #9A5B00; --field: #F6F8FA;
+    --ok-bg: #E3F3EA; --bad-bg: #FBE9E7; --sel-ink: #FFFFFF; --on-acc: #FFFFFF;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --bg: #0E1621; --paper: #16212F; --ink: #E6ECF2; --soft: #93A3B5; --line: #2A3A4E;
+      --blue: #6FA8F0; --ok: #5CC48F; --bad: #F08A82; --pend: #E7B65C; --field: #1C2A3B;
+      --ok-bg: #143A29; --bad-bg: #3D1E1C; --sel-ink: #0E1621; --on-acc: #0E1621;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { height: 100%; }
+  body { min-height: 100%; background: var(--bg); color: var(--ink);
+         font-family: 'Atkinson Hyperlegible', system-ui, 'Segoe UI', Roboto, sans-serif; font-size: 16px; line-height: 1.5;
+         padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  [hidden] { display: none !important; }
+  .wrap { max-width: 44rem; margin: 0 auto; padding: 20px 16px 120px; }
+  .barra { display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: var(--paper); border-bottom: 1px solid var(--line); }
+  .barra .marca { font-weight: 700; font-size: 1.02rem; line-height: 1.2; }
+  .barra .marca small { display: block; font-weight: 400; color: var(--soft); font-size: .8rem; }
+  .barra .esp { flex: 1; }
+  .lnk { font: inherit; font-size: .9rem; font-weight: 700; color: var(--blue); background: none; border: 0; cursor: pointer; padding: 8px 4px; }
+  h1 { font-size: 1.5rem; line-height: 1.25; }
+  h2 { font-size: 1.12rem; line-height: 1.3; }
+  .sub { color: var(--soft); margin-top: 4px; }
+  .panel { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin-top: 14px; }
+  label.campo { display: block; font-weight: 700; font-size: .92rem; margin-top: 14px; }
+  label.campo input { display: block; width: 100%; margin-top: 6px; font: inherit; font-size: 1.1rem; padding: 12px 14px;
+                      border: 1.5px solid var(--line); border-radius: 10px; background: var(--field); color: var(--ink); }
+  label.campo input:focus { outline: 3px solid color-mix(in srgb, var(--blue) 35%, transparent); border-color: var(--blue); }
+  .chk { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: .92rem; color: var(--soft); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: inherit; font-weight: 700; font-size: 1rem;
+         padding: 12px 18px; min-height: 48px; border-radius: 12px; border: 1.5px solid transparent; cursor: pointer; text-decoration: none; }
+  .btn-p { background: var(--blue); color: var(--on-acc); } .btn-p:disabled { opacity: .55; cursor: default; }
+  .btn-g { background: var(--paper); color: var(--blue); border-color: var(--blue); }
+  .btn-ok { background: var(--ok); color: var(--on-acc); }
+  .btn-l { width: 100%; margin-top: 18px; }
+  .msg { margin-top: 12px; font-size: .95rem; }
+  .msg.erro { color: var(--bad); font-weight: 700; }
+  /* Início */
+  .disc { margin-top: 14px; }
+  .disc .cod { font-size: .78rem; font-weight: 700; color: var(--soft); letter-spacing: .04em; }
+  .disc h2 { margin-top: 2px; }
+  .chip { display: inline-block; margin-top: 10px; padding: 3px 10px; border-radius: 999px; font-size: .82rem; font-weight: 700; background: var(--field); color: var(--soft); }
+  .chip.aberta { background: color-mix(in srgb, var(--blue) 14%, transparent); color: var(--blue); }
+  .chip.feita { background: var(--ok-bg); color: var(--ok); }
+  .chip.pend { background: color-mix(in srgb, var(--pend) 16%, transparent); color: var(--pend); }
+  .disc .info { margin-top: 8px; font-size: .92rem; color: var(--soft); }
+  .disc .info b { color: var(--ink); }
+  .disc .btn { margin-top: 14px; width: 100%; }
+  /* Prova */
+  .cab-prova { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 12px 0 10px; border-bottom: 1px solid var(--line); }
+  .cab-prova .linha { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .prog { font-size: .88rem; font-weight: 700; color: var(--soft); white-space: nowrap; }
+  .barra-prog { height: 6px; border-radius: 3px; background: var(--line); margin-top: 8px; overflow: hidden; }
+  .barra-prog i { display: block; height: 100%; width: 0; background: var(--ok); transition: width .2s; }
+  .q { margin-top: 16px; }
+  .q .num { font-size: .8rem; font-weight: 700; color: var(--soft); text-transform: uppercase; letter-spacing: .05em; }
+  .q .enun { margin-top: 6px; white-space: pre-line; }
+  .alts { margin-top: 12px; display: grid; gap: 8px; }
+  .alt { display: flex; align-items: flex-start; gap: 12px; width: 100%; text-align: left; font: inherit; color: var(--ink); cursor: pointer;
+         background: var(--field); border: 2px solid var(--line); border-radius: 12px; padding: 12px 14px; min-height: 52px; -webkit-tap-highlight-color: transparent; }
+  .alt:hover { border-color: var(--blue); }
+  .alt .let { flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: .9rem;
+              border: 2px solid var(--soft); color: var(--soft); }
+  .alt .tx { padding-top: 3px; }
+  .alt[aria-pressed="true"] { background: var(--ok); border-color: var(--ok); color: var(--sel-ink); }
+  .alt[aria-pressed="true"] .let { background: var(--sel-ink); border-color: var(--sel-ink); color: var(--ok); }
+  .pe { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; background: var(--paper); border-top: 1px solid var(--line);
+        padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)); }
+  .pe .in { max-width: 44rem; margin: 0 auto; display: flex; align-items: center; gap: 12px; }
+  .pe .nota-r { flex: 1; font-size: .84rem; color: var(--soft); line-height: 1.35; }
+  .pe .btn { flex-shrink: 0; }
+  /* Resultado */
+  .placar { display: flex; align-items: center; gap: 18px; }
+  .placar .n { font-size: 2.6rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+  .placar .d { color: var(--soft); }
+  .recibo { border: 2px dashed var(--ok); }
+  .recibo .rc { font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; font-size: 1.5rem; font-weight: 700; letter-spacing: .08em; margin-top: 4px; }
+  .recibo dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin-top: 12px; font-size: .92rem; }
+  .recibo dt { color: var(--soft); } .recibo dd { font-weight: 700; overflow-wrap: anywhere; }
+  .acoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .item.certo { border-left: 5px solid var(--ok); } .item.errado { border-left: 5px solid var(--bad); }
+  .item .veredito { font-weight: 700; font-size: .9rem; } .item.certo .veredito { color: var(--ok); } .item.errado .veredito { color: var(--bad); }
+  .ralt { display: flex; gap: 10px; align-items: flex-start; padding: 9px 12px; border-radius: 10px; border: 1.5px solid var(--line); margin-top: 8px; font-size: .95rem; }
+  .ralt .let { flex-shrink: 0; font-weight: 700; width: 22px; }
+  .ralt .tag { display: block; font-size: .76rem; font-weight: 700; margin-bottom: 2px; }
+  .ralt.correta { border-color: var(--ok); background: var(--ok-bg); } .ralt.correta .tag { color: var(--ok); }
+  .ralt.marcada-errada { border-color: var(--bad); background: var(--bad-bg); } .ralt.marcada-errada .tag { color: var(--bad); }
+  .just { margin-top: 12px; padding: 12px 14px; background: var(--field); border-radius: 10px; font-size: .93rem; white-space: pre-line; }
+  .just b { display: block; margin-bottom: 2px; }
+  /* Diálogo e envio */
+  .veu { position: fixed; inset: 0; z-index: 20; background: #0009; display: grid; place-items: center; padding: 16px; }
+  .dlg { background: var(--paper); border-radius: 16px; padding: 22px; max-width: 26rem; width: 100%; }
+  .dlg p { margin-top: 10px; }
+  .dlg .acoes { justify-content: flex-end; margin-top: 20px; }
+  .roda { width: 44px; height: 44px; border-radius: 50%; border: 4px solid var(--line); border-top-color: var(--blue); margin: 4px auto 14px; }
+  @media (prefers-reduced-motion: no-preference) { .roda { animation: gira .9s linear infinite; } @keyframes gira { to { transform: rotate(360deg); } } }
+  .centro { text-align: center; }
+  .aviso { margin-top: 14px; padding: 14px 16px; border-radius: 12px; background: color-mix(in srgb, var(--pend) 14%, transparent); border: 1.5px solid var(--pend); font-size: .95rem; }
+  .aviso b { color: var(--pend); }
+  @media print {
+    body { background: #fff; color: #000; }
+    .barra, .pe, .acoes, .noprint, #v-inicio, #v-prova, #v-login { display: none !important; }
+    .panel { border-color: #999; break-inside: avoid; }
+    .wrap { padding: 0; max-width: none; }
+  }
+</style>
+</head>
+<body>
+<div class="barra">
+  <img src="icon-192.png" alt="" width="34" height="34" style="border-radius:8px" onerror="this.hidden=true">
+  <div class="marca">Avaliações<small>Especialização EPALIC · Prof. Hugo José Ribeiro</small></div>
+  <div class="esp"></div>
+  <button class="lnk" id="b-sair" type="button" hidden>Sair</button>
+</div>
+<main class="wrap">
+
+  <section id="v-carregando" class="centro" style="padding-top:60px"><div class="roda"></div><p class="sub">Carregando…</p></section>
+
+  <section id="v-semservidor" hidden>
+    <div class="panel"><h1>Link incompleto</h1>
+      <p class="sub">Abra pelo link que chegou no seu e-mail. Se o problema continuar, fale com o professor.</p></div>
+  </section>
+
+  <section id="v-login" hidden>
+    <h1>Entrar</h1>
+    <p class="sub">Use a matrícula e o código pessoal que chegaram no seu e-mail.</p>
+    <form class="panel" id="f-login" autocomplete="on">
+      <label class="campo">Matrícula<input id="mat" inputmode="numeric" autocomplete="username" required></label>
+      <label class="campo">Código de acesso<input id="cod" autocomplete="current-password" autocapitalize="characters" spellcheck="false" required></label>
+      <label class="chk"><input type="checkbox" id="lembrar" checked> Lembrar neste aparelho</label>
+      <button class="btn btn-p btn-l" id="b-entrar" type="submit">Entrar</button>
+      <p class="msg" id="msg-login" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section id="v-inicio" hidden>
+    <h1 id="ola">Olá!</h1>
+    <p class="sub">Suas disciplinas e avaliações.</p>
+    <div id="pendencias"></div>
+    <div id="discs"></div>
+    <button class="lnk" id="b-atualizar" type="button" style="margin-top:14px">Atualizar</button>
+  </section>
+
+  <section id="v-prova" hidden>
+    <div class="cab-prova">
+      <div class="linha"><div><div class="sub" id="p-disc" style="margin:0;font-size:.85rem"></div><h2 id="p-tit"></h2></div><span class="prog" id="p-prog"></span></div>
+      <div class="barra-prog"><i id="p-barra"></i></div>
+    </div>
+    <p class="sub" id="p-prazo" style="margin-top:12px"></p>
+    <div id="p-questoes"></div>
+    <div class="pe"><div class="in">
+      <div class="nota-r">Suas respostas ficam guardadas neste aparelho até você enviar.</div>
+      <button class="btn btn-p" id="b-enviar" type="button">Enviar avaliação</button>
+    </div></div>
+  </section>
+
+  <section id="v-resultado" hidden>
+    <button class="lnk noprint" id="b-voltar" type="button">‹ Minhas disciplinas</button>
+    <div id="r-topo"></div>
+    <div id="r-itens"></div>
+  </section>
+</main>
+
+<div class="veu" id="veu" hidden><div class="dlg" role="dialog" aria-modal="true" id="dlg"></div></div>
+
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const ls = {
+    get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } },
+    del(k) { try { localStorage.removeItem(k); } catch (e) {} },
+    chaves(pref) { try { return Object.keys(localStorage).filter(k => k.startsWith(pref)); } catch (e) { return []; } }
+  };
+
+  // ── Servidor (Apps Script). Vem no link (?a=ID da implantação) e fica guardado neste aparelho ──
+  const API_PADRAO = '';
+  const qs = new URLSearchParams(location.search);
+  let API = '';
+  (() => {
+    const a = (qs.get('a') || '').trim(), api = (qs.get('api') || '').trim();
+    if (/^https:\/\/script\.google\.com\//.test(api)) API = api;
+    else if (/^[\w-]{20,}$/.test(a)) API = `https://script.google.com/macros/s/${a}/exec`;
+    if (API) try { localStorage.setItem('pos_api', API); } catch (e) {}
+    else API = (() => { try { return localStorage.getItem('pos_api') || ''; } catch (e) { return ''; } })() || API_PADRAO;
+  })();
+  // matrícula e código no fragmento (#m=…&c=…) nunca vão ao servidor do site; saem da barra de endereço ao abrir
+  const hp = new URLSearchParams(location.hash.slice(1));
+  const linkM = (hp.get('m') || '').replace(/\D/g, ''), linkC = (hp.get('c') || '').trim().toUpperCase();
+  if (linkM || linkC) history.replaceState(null, '', location.pathname + location.search);
+
+  async function post(corpo, ms = 30000) {
+    const ac = new AbortController(), t = setTimeout(() => ac.abort(), ms);
+    try {
+      const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(corpo), signal: ac.signal });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return await r.json();
+    } finally { clearTimeout(t); }
+  }
+
+  // ── Estado ──
+  let cred = null, dados = null, atual = null;   // atual: { d (disciplina), prova, respostas }
+  const kRasc = (k, p) => `pos_rasc|${k}|${p}|${cred.mat}`;
+  const kPend = (k, p) => `pos_pend|${k}|${p}|${cred.mat}`;
+  const kRes  = (k, p) => `pos_res|${k}|${p}|${cred.mat}`;
+  const telas = ['v-carregando', 'v-semservidor', 'v-login', 'v-inicio', 'v-prova', 'v-resultado'];
+  function tela(id) { telas.forEach(t => { $(t).hidden = t !== id; }); $('b-sair').hidden = !cred; window.scrollTo(0, 0); }
+  const dtBR = s => { const m = String(s || '').match(/^(\d{4})-(\d{2})-(\d{2}) (\d{2}:\d{2})/); return m ? `${m[3]}/${m[2]} às ${m[4]}` : s; };
+  const dtBRs = s => { const m = String(s || '').match(/^(\d{4})-(\d{2})-(\d{2}) (\d{2}:\d{2}(:\d{2})?)/); return m ? `${m[3]}/${m[2]}/${m[1]} às ${m[4]}` : s; };
+  const nota = v => Number(v).toFixed(2).replace(/\.?0+$/, '').replace('.', ',');
+
+  // ── Diálogo ──
+  function dialogo(html, botoes) {
+    return new Promise(res => {
+      $('dlg').innerHTML = html + `<div class="acoes">${botoes.map((b, i) => `<button class="btn ${b.cls || 'btn-g'}" data-i="${i}" type="button">${esc(b.t)}</button>`).join('')}</div>`;
+      $('veu').hidden = false;
+      $('dlg').querySelectorAll('[data-i]').forEach(b => b.onclick = () => { $('veu').hidden = true; res(botoes[+b.dataset.i].v); });
+      const f = $('dlg').querySelector('.btn-p, .btn-ok') || $('dlg').querySelector('button'); if (f) f.focus();
+    });
+  }
+  function ocupado(txt) {
+    $('dlg').innerHTML = `<div class="centro"><div class="roda"></div><p id="ocupado-txt" style="margin-top:0">${txt}</p></div>`;
+    $('veu').hidden = false;
+  }
+  const livre = () => { $('veu').hidden = true; };
+
+  // ── Entrar ──
+  async function entrar(mat, cod, lembrar) {
+    $('msg-login').className = 'msg'; $('msg-login').textContent = '';
+    $('b-entrar').disabled = true; $('b-entrar').textContent = 'Entrando…';
+    try {
+      const r = await post({ acao: 'entrar', mat, cod });
+      if (!r.ok) throw Object.assign(new Error(r.erro || 'Não foi possível entrar.'), { auth: r.status === 'nao_autorizado' });
+      cred = { mat, cod }; dados = r;
+      if (lembrar) ls.set('pos_cred', { m: mat, c: cod }); else ls.del('pos_cred');
+      inicio();
+      enviarPendentes();
+    } catch (e) {
+      tela('v-login'); $('mat').value = mat; $('cod').value = cod;
+      $('msg-login').className = 'msg erro';
+      $('msg-login').textContent = e.auth ? e.message : 'Sem conexão com o servidor. Confira a internet e tente de novo.';
+    } finally { $('b-entrar').disabled = false; $('b-entrar').textContent = 'Entrar'; }
+  }
+  $('f-login').addEventListener('submit', ev => {
+    ev.preventDefault();
+    entrar($('mat').value.replace(/\D/g, ''), $('cod').value.trim().toUpperCase(), $('lembrar').checked);
+  });
+  $('b-sair').onclick = async () => {
+    const pend = ls.chaves('pos_pend|').some(k => k.endsWith('|' + cred.mat));
+    if (pend && !(await dialogo('<h2>Há um envio pendente</h2><p>Uma avaliação ainda não foi confirmada pelo servidor. Se sair agora, ela continua guardada neste aparelho e será enviada quando você entrar de novo.</p>',
+      [{ t: 'Ficar', v: false }, { t: 'Sair mesmo assim', v: true, cls: 'btn-p' }]))) return;
+    ls.del('pos_cred'); cred = null; dados = null; $('cod').value = ''; tela('v-login');
+  };
+  $('b-atualizar').onclick = () => entrar(cred.mat, cred.cod, !!ls.get('pos_cred'));
+
+  // ── Início: disciplinas ──
+  function inicio() {
+    const pn = String(dados.nome || '').split(/\s+/)[0] || '';
+    $('ola').textContent = `Olá, ${pn.charAt(0) + pn.slice(1).toLowerCase()}!`;
+    $('discs').innerHTML = dados.disciplinas.map((d, i) => {
+      const p = d.prova, e = d.entrega;
+      let chip = '<span class="chip">Sem avaliação</span>', info = '', btn = '';
+      const pend = p && ls.get(kPend(d.k, p.id)), rasc = p && ls.get(kRasc(d.k, p.id));
+      if (e) {
+        chip = '<span class="chip feita">✓ Avaliação enviada</span>';
+        info = `Enviada em <b>${dtBR(e.em)}</b> · Nota <b>${nota(e.nota)}</b> (${e.acertos} de ${e.total})<br>Recibo <b>${esc(e.recibo)}</b>`;
+        btn = `<button class="btn btn-g" data-ver="${i}" type="button">Ver resultado e recibo</button>`;
+      } else if (pend) {
+        chip = '<span class="chip pend">Envio pendente</span>';
+        info = 'Suas respostas estão guardadas neste aparelho e ainda não foram confirmadas pelo servidor.';
+        btn = `<button class="btn btn-p" data-pend="${i}" type="button">Enviar agora</button>`;
+      } else if (p && p.estado === 'aberta') {
+        const n = rasc ? Object.values(rasc.respostas || {}).filter(Boolean).length : 0;
+        chip = '<span class="chip aberta">Disponível</span>';
+        info = `<b>${esc(p.titulo)}</b> · ${p.n} questões · sem limite de tempo<br>Aberta até <b>${dtBR(p.fecha)}</b>`;
+        btn = `<button class="btn btn-p" data-fazer="${i}" type="button">${n ? `Continuar avaliação (${n} de ${p.n} respondidas)` : 'Fazer avaliação'}</button>`;
+      } else if (p && p.estado === 'futura') {
+        chip = '<span class="chip">Em breve</span>'; info = `<b>${esc(p.titulo)}</b><br>Abre em <b>${dtBR(p.abre)}</b>`;
+      } else if (p && p.estado === 'encerrada') {
+        chip = '<span class="chip">Encerrada</span>'; info = `<b>${esc(p.titulo)}</b><br>Encerrada em ${dtBR(p.fecha)}, sem envio.`;
+      }
+      const [cod, ...resto] = String(d.nome || d.disc).split(' - ');
+      return `<article class="panel disc"><div class="cod">${esc(d.disc)}</div><h2>${esc(resto.length ? resto.join(' - ') : cod)}</h2>${chip}
+        ${info ? `<p class="info">${info}</p>` : ''}${btn}</article>`;
+    }).join('') || '<div class="panel">Nenhuma disciplina encontrada para esta matrícula.</div>';
+    tela('v-inicio');
+  }
+  $('discs').addEventListener('click', ev => {
+    const b = ev.target.closest('button'); if (!b) return;
+    if (b.dataset.fazer) abrirProva(dados.disciplinas[+b.dataset.fazer]);
+    if (b.dataset.ver) verResultado(dados.disciplinas[+b.dataset.ver]);
+    if (b.dataset.pend) { const d = dados.disciplinas[+b.dataset.pend]; enviarComRetentativa(ls.get(kPend(d.k, d.prova.id)), true); }
+  });
+
+  // ── Prova ──
+  async function abrirProva(d) {
+    ocupado('Abrindo a avaliação…');
+    let r;
+    try { r = await post({ acao: 'prova', mat: cred.mat, cod: cred.cod, k: d.k }); }
+    catch (e) { livre(); await dialogo('<h2>Sem conexão</h2><p>Não foi possível abrir a avaliação. Confira a internet e tente de novo.</p>', [{ t: 'Ok', v: 1, cls: 'btn-p' }]); return; }
+    livre();
+    if (r.ok && r.status === 'entregue') { ls.set(kRes(d.k, r.resultado.prova), r.resultado); return mostrarResultado(r.resultado); }
+    if (!r.ok) { await dialogo(`<h2>Avaliação indisponível</h2><p>${esc(r.erro)}</p>`, [{ t: 'Ok', v: 1, cls: 'btn-p' }]); return entrar(cred.mat, cred.cod, !!ls.get('pos_cred')); }
+    const rasc = ls.get(kRasc(d.k, r.prova.id)) || { respostas: {}, iniciadoEm: new Date().toISOString() };
+    atual = { d, prova: r.prova, respostas: rasc.respostas || {}, iniciadoEm: rasc.iniciadoEm };
+    ls.set(kRasc(d.k, r.prova.id), { respostas: atual.respostas, iniciadoEm: atual.iniciadoEm });
+    $('p-disc').textContent = `${d.disc} · ${String(d.nome || '').split(' - ').slice(1).join(' - ') || d.nome}`;
+    $('p-tit').textContent = r.prova.titulo;
+    $('p-prazo').textContent = `Aberta até ${dtBR(r.prova.fecha)} · sem limite de tempo · toque na alternativa para marcar; você pode trocar até enviar.`;
+    $('p-questoes').innerHTML = r.prova.questoes.map((q, i) => `<article class="panel q" data-q="${esc(q.id)}">
+        <div class="num">Questão ${i + 1} de ${r.prova.questoes.length}</div><div class="enun">${esc(q.enunciado)}</div>
+        <div class="alts" role="group" aria-label="Alternativas da questão ${i + 1}">${q.alts.map((a, j) => `<button class="alt" type="button" data-a="${esc(a.id)}"
+          aria-pressed="${atual.respostas[q.id] === a.id}"><span class="let">${'ABCDEFGH'[j]}</span><span class="tx">${esc(a.t)}</span></button>`).join('')}</div></article>`).join('');
+    progresso();
+    history.pushState({ v: 'prova' }, '');
+    tela('v-prova');
+  }
+  $('p-questoes').addEventListener('click', ev => {
+    const b = ev.target.closest('.alt'); if (!b || !atual) return;
+    const q = b.closest('.q').dataset.q, a = b.dataset.a;
+    atual.respostas[q] = a;
+    b.closest('.alts').querySelectorAll('.alt').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    ls.set(kRasc(atual.d.k, atual.prova.id), { respostas: atual.respostas, iniciadoEm: atual.iniciadoEm, em: new Date().toISOString() });
+    progresso();
+  });
+  function progresso() {
+    const n = atual.prova.questoes.length, f = atual.prova.questoes.filter(q => atual.respostas[q.id]).length;
+    $('p-prog').textContent = `${f} de ${n} respondidas`;
+    $('p-barra').style.width = (100 * f / n) + '%';
+  }
+  $('b-enviar').onclick = async () => {
+    const qs_ = atual.prova.questoes, brancas = qs_.map((q, i) => atual.respostas[q.id] ? 0 : i + 1).filter(Boolean);
+    const ok = await dialogo(`<h2>Enviar a avaliação?</h2>
+      ${brancas.length ? `<p class="aviso"><b>${brancas.length === 1 ? 'A questão ' + brancas[0] + ' está' : 'As questões ' + brancas.join(', ') + ' estão'} em branco.</b> Questão em branco conta como erro.</p>` : `<p>Você respondeu as ${qs_.length} questões.</p>`}
+      <p>Depois de enviar, não é possível alterar as respostas. Você recebe na hora a correção e o recibo.</p>`,
+      [{ t: 'Revisar', v: false }, { t: 'Enviar', v: true, cls: 'btn-ok' }]);
+    if (!ok) { if (brancas.length) { const el = $('p-questoes').children[brancas[0] - 1]; if (el) el.scrollIntoView({ block: 'center' }); } return; }
+    const pend = { acao: 'enviar', mat: cred.mat, cod: cred.cod, k: atual.d.k, prova: atual.prova.id, respostas: atual.respostas,
+                   idEnvio: (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)).replace(/-/g, '').slice(0, 20),
+                   iniciadoEm: atual.iniciadoEm, criadoEm: new Date().toISOString(), titulo: atual.prova.titulo, disc: atual.d.disc };
+    ls.set(kPend(atual.d.k, atual.prova.id), pend);   // a partir daqui a tentativa não se perde, mesmo sem internet
+    enviarComRetentativa(pend, true);
+  };
+
+  // ── Envio com retentativas: só termina quando o servidor devolve o recibo ──
+  const _emCurso = new Set();
+  async function enviarComRetentativa(pend, visivel) {
+    if (!pend || _emCurso.has(pend.idEnvio)) return;
+    _emCurso.add(pend.idEnvio);
+    const chaveP = `pos_pend|${pend.k}|${pend.prova}|${pend.mat}`;
+    try {
+      for (let t = 0; t < 6; t++) {
+        if (visivel) ocupado(t ? `Tentando de novo (${t + 1}ª tentativa)…<br><small>Não feche esta página.</small>` : 'Enviando…<br><small>Não feche esta página.</small>');
+        let r;
+        try { r = await post(pend, 60000); } catch (e) { r = { ok: false, status: 'rede' }; }
+        if (r.ok && r.resultado) {
+          ls.set(`pos_res|${pend.k}|${r.resultado.prova}|${pend.mat}`, r.resultado);
+          ls.del(chaveP); ls.del(`pos_rasc|${pend.k}|${pend.prova}|${pend.mat}`);
+          livre(); atual = null;
+          if (visivel || $('v-inicio').hidden === false) mostrarResultado(r.resultado, r.status);
+          return;
+        }
+        if (['encerrada', 'prova_mudou', 'nao_autorizado', 'futura', 'invalido'].includes(r.status)) {
+          livre();
+          if (visivel) await dialogo(`<h2>Envio não aceito</h2><p>${esc(r.erro)}</p><p>Suas respostas continuam guardadas neste aparelho. Salve uma cópia e mostre ao professor.</p>`,
+            [{ t: 'Salvar cópia das respostas', v: 'c', cls: 'btn-p' }, { t: 'Fechar', v: 0 }]).then(v => { if (v === 'c') baixarCopia(pend); });
+          return;
+        }
+        await new Promise(ok => setTimeout(ok, Math.min(20000, 2500 * (t + 1)) + Math.random() * 2000));
+        if (!navigator.onLine) break;
+      }
+      livre();
+      if (visivel) {
+        const v = await dialogo(`<h2>Envio ainda não confirmado</h2><p>O servidor não respondeu. <b>Suas respostas estão guardadas neste aparelho</b> e serão reenviadas automaticamente quando a conexão voltar, ou quando você tocar em "Tentar agora".</p>`,
+          [{ t: 'Salvar cópia', v: 'c' }, { t: 'Tentar agora', v: 't', cls: 'btn-p' }]);
+        _emCurso.delete(pend.idEnvio);
+        if (v === 't') return enviarComRetentativa(pend, true);
+        if (v === 'c') baixarCopia(pend);
+        if (dados) inicio();
+      }
+    } finally { _emCurso.delete(pend.idEnvio); }
+  }
+  function enviarPendentes() {
+    if (!cred) return;
+    ls.chaves('pos_pend|').filter(k => k.endsWith('|' + cred.mat)).forEach(k => enviarComRetentativa(ls.get(k), true));
+  }
+  window.addEventListener('online', enviarPendentes);
+  function baixarCopia(pend) {
+    const c = { ...pend }; delete c.cod;
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(c, null, 1)], { type: 'application/json' }));
+    a.download = `respostas_${pend.disc || 'avaliacao'}_${pend.mat}.json`; a.click();
+  }
+
+  // ── Resultado e recibo ──
+  async function verResultado(d) {
+    const salvo = d.prova && ls.get(kRes(d.k, d.prova.id));
+    if (salvo) return mostrarResultado(salvo);
+    abrirProva(d);   // o servidor devolve o resultado gravado
+  }
+  function mostrarResultado(r, status) {
+    const pn = r.nome || '';
+    $('r-topo').innerHTML = `
+      ${status === 'ja_enviado' ? '<p class="aviso"><b>Esta avaliação já tinha sido enviada.</b> Abaixo está o envio registrado.</p>' : ''}
+      <div class="panel"><div class="sub" style="margin:0">${esc(r.disc)} · ${esc(r.titulo)}</div>
+        <div class="placar" style="margin-top:10px"><div class="n">${nota(r.nota)}</div>
+        <div class="d"><b style="color:var(--ink)">${r.acertos} de ${r.total} acertos</b><br>nota de 0 a 10</div></div></div>
+      <div class="panel recibo" id="recibo"><b>✓ Avaliação recebida e gravada</b>
+        <div class="sub" style="margin:6px 0 0">Código do recibo</div><div class="rc" id="r-cod">${esc(r.recibo)}</div>
+        <dl><dt>Aluno</dt><dd>${esc(pn)}</dd><dt>Matrícula</dt><dd>${esc(r.mat)}</dd><dt>Disciplina</dt><dd>${esc(r.nomeDisc || r.disc)}</dd>
+          <dt>Avaliação</dt><dd>${esc(r.titulo)}</dd><dt>Recebida em</dt><dd>${dtBRs(r.recebidoEm)} (Brasília)</dd></dl>
+        ${r.emailEnviado ? `<p class="sub" style="margin-top:10px">Uma cópia deste recibo foi enviada para ${esc(r.emailEnviado)}.</p>` : ''}
+        <div class="acoes"><button class="btn btn-p" type="button" id="b-imprimir">Salvar recibo (PDF)</button>
+          <button class="btn btn-g" type="button" id="b-copiar">Copiar código</button></div></div>
+      <h2 style="margin-top:24px">Correção</h2>`;
+    $('r-itens').innerHTML = r.itens.map(i => `<article class="panel item ${i.ok ? 'certo' : 'errado'}">
+        <div class="linha" style="display:flex;justify-content:space-between;gap:10px"><span class="num" style="font-size:.8rem;font-weight:700;color:var(--soft);text-transform:uppercase;letter-spacing:.05em">Questão ${i.n}</span>
+          <span class="veredito">${i.ok ? '✓ Acertou' : i.marcada ? '✗ Errou' : '✗ Em branco'}</span></div>
+        <div class="enun" style="margin-top:6px;white-space:pre-line">${esc(i.enunciado)}</div>
+        ${i.alts.map(a => {
+          const certa = a.id === i.certa, marc = a.id === i.marcada;
+          const cls = certa ? 'correta' : marc ? 'marcada-errada' : '';
+          const tag = certa && marc ? 'Sua resposta · correta' : certa ? 'Resposta correta' : marc ? 'Sua resposta' : '';
+          return `<div class="ralt ${cls}"><span class="let">${a.letra}</span><span>${tag ? `<span class="tag">${tag}</span>` : ''}${esc(a.t)}</span></div>`;
+        }).join('')}
+        ${i.just ? `<div class="just"><b>Justificativa</b>${esc(i.just)}</div>` : ''}</article>`).join('');
+    $('b-imprimir').onclick = () => window.print();
+    $('b-copiar').onclick = () => navigator.clipboard && navigator.clipboard.writeText(r.recibo).then(() => { $('b-copiar').textContent = 'Copiado ✓'; });
+    if (history.state && history.state.v === 'prova') history.replaceState({ v: 'res' }, ''); else history.pushState({ v: 'res' }, '');
+    tela('v-resultado');
+  }
+  $('b-voltar').onclick = () => history.back();
+  window.addEventListener('popstate', async () => {
+    if (!$('v-prova').hidden && atual) {   // voltar no meio da prova: as respostas ficam guardadas
+      history.pushState({ v: 'prova' }, '');
+      if (!(await dialogo('<h2>Sair da avaliação?</h2><p>Suas respostas ficam guardadas neste aparelho. Você pode continuar depois, até o fechamento.</p>',
+        [{ t: 'Continuar respondendo', v: false, cls: 'btn-p' }, { t: 'Sair', v: true }]))) return;
+      atual = null;
+    }
+    if (cred && dados) entrar(cred.mat, cred.cod, !!ls.get('pos_cred'));
+  });
+
+  // ── Início ──
+  if (!API) { tela('v-semservidor'); return; }
+  const salvo = ls.get('pos_cred');
+  if (linkM && linkC) entrar(linkM, linkC, true);
+  else if (salvo && salvo.m && salvo.c) entrar(salvo.m, salvo.c, true);
+  else { if (linkM) $('mat').value = linkM; tela('v-login'); }
+})();
+</script>
+</body>
+</html>
