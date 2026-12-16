@@ -120,7 +120,6 @@
   .centro { text-align: center; }
   .aviso { margin-top: 14px; padding: 14px 16px; border-radius: 12px; background: color-mix(in srgb, var(--pend) 14%, transparent); border: 1.5px solid var(--pend); font-size: .95rem; }
   .aviso b { color: var(--pend); }
-  .previa { background: var(--pend); color: #fff; text-align: center; font-weight: 700; font-size: .9rem; padding: 8px 12px; }
   @media print {
     body { background: #fff; color: #000; }
     .barra, .pe, .acoes, .noprint, #v-inicio, #v-prova, #v-login { display: none !important; }
@@ -130,7 +129,6 @@
 </style>
 </head>
 <body>
-<div class="previa" id="previa" hidden>Pré-visualização do professor · nada é enviado ao servidor</div>
 <div class="barra">
   <img src="icon-192.png" alt="" width="34" height="34" style="border-radius:8px" onerror="this.hidden=true">
   <div class="marca">Avaliações<small>Especialização EPALIC · Prof. Hugo José Ribeiro</small></div>
@@ -201,7 +199,7 @@
   };
 
   // ── Servidor (Apps Script). Vem no link (?a=ID da implantação) e fica guardado neste aparelho ──
-  const API_PADRAO = '';
+  const API_PADRAO = 'https://script.google.com/macros/s/AKfycbxbhsevjBGmdVnI0Tjc2DrxnNkDV2HeEw6HKwV8Pvd25YxkP7A6nwHqXKuxtMsBKhdW/exec';
   const qs = new URLSearchParams(location.search);
   let API = '';
   (() => {
@@ -216,26 +214,7 @@
   const linkM = (hp.get('m') || '').replace(/\D/g, ''), linkC = (hp.get('c') || '').trim().toUpperCase();
   if (linkM || linkC) history.replaceState(null, '', location.pathname + location.search);
 
-  // ── Pré-visualização do professor (pos.html?previa=1): a avaliação vem do DiárioProf deste navegador
-  //    e a "correção" é feita aqui mesmo; nada vai ao servidor nem conta como envio de aluno ──
-  const PREVIA = qs.get('previa') === '1' ? (() => { try { return JSON.parse(localStorage.getItem('pos_previa')); } catch (e) { return null; } })() : null;
-  const _ordemPrevia = {};
-  function simular(c) {
-    const P = PREVIA, pr = P.prova, agoraTxt = () => { const d = new Date(), z = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}:${z(d.getSeconds())}`; };
-    const ordem = q => { if (!_ordemPrevia[q.id]) { const ids = q.alts.map(a => a.id); if (pr.embaralhar !== false) for (let i = ids.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [ids[i], ids[j]] = [ids[j], ids[i]]; } _ordemPrevia[q.id] = ids; } return _ordemPrevia[q.id]; };
-    const texto = (q, id) => (q.alts.find(a => a.id === id) || {}).t;
-    if (c.acao === 'entrar') return { ok: true, nome: 'Aluno de Teste', disciplinas: [{ k: 'previa', disc: P.disc, nome: P.nome, prova: { id: pr.id, titulo: pr.titulo, abre: pr.abre, fecha: pr.fecha || '—', n: pr.questoes.length, estado: 'aberta' }, entrega: null }] };
-    if (c.acao === 'prova') return { ok: true, status: 'aberta', prova: { id: pr.id, titulo: pr.titulo, fecha: pr.fecha || '—', questoes: pr.questoes.map(q => ({ id: q.id, enunciado: q.enunciado, alts: ordem(q).map(id => ({ id, t: texto(q, id) })) })) } };
-    if (c.acao === 'enviar') {
-      const itens = pr.questoes.map((q, i) => { const m = c.respostas[q.id] || null; return { n: i + 1, id: q.id, enunciado: q.enunciado, alts: ordem(q).map((id, j) => ({ id, letra: 'ABCDEFGH'[j], t: texto(q, id) })), marcada: m, certa: q.certa, ok: m === q.certa, just: q.just || '' }; });
-      const ac = itens.filter(i => i.ok).length;
-      return { ok: true, status: 'registrado', resultado: { k: 'previa', disc: P.disc, nomeDisc: P.nome, prova: pr.id, titulo: pr.titulo, mat: '0000000000', nome: 'ALUNO DE TESTE', acertos: ac, total: itens.length,
-        nota: Math.round(1000 * ac / itens.length) / 100, recebidoEm: agoraTxt(), recibo: 'PRÉV-IA00-00', emailEnviado: false, itens } };
-    }
-    return { ok: false, erro: 'ação indisponível na pré-visualização' };
-  }
   async function post(corpo, ms = 30000) {
-    if (PREVIA) { await new Promise(r => setTimeout(r, 300)); return simular(corpo); }
     const ac = new AbortController(), t = setTimeout(() => ac.abort(), ms);
     try {
       const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(corpo), signal: ac.signal });
@@ -352,7 +331,7 @@
     ls.set(kRasc(d.k, r.prova.id), { respostas: atual.respostas, iniciadoEm: atual.iniciadoEm });
     $('p-disc').textContent = `${d.disc} · ${String(d.nome || '').split(' - ').slice(1).join(' - ') || d.nome}`;
     $('p-tit').textContent = r.prova.titulo;
-    $('p-prazo').textContent = `${/^\d{4}-/.test(r.prova.fecha || '') ? 'Aberta até ' + dtBR(r.prova.fecha) : 'Prazo ainda não definido'} · sem limite de tempo · toque na alternativa para marcar; você pode trocar até enviar.`;
+    $('p-prazo').textContent = `Aberta até ${dtBR(r.prova.fecha)} · sem limite de tempo · toque na alternativa para marcar; você pode trocar até enviar.`;
     $('p-questoes').innerHTML = r.prova.questoes.map((q, i) => `<article class="panel q" data-q="${esc(q.id)}">
         <div class="num">Questão ${i + 1} de ${r.prova.questoes.length}</div><div class="enun">${esc(q.enunciado)}</div>
         <div class="alts" role="group" aria-label="Alternativas da questão ${i + 1}">${q.alts.map((a, j) => `<button class="alt" type="button" data-a="${esc(a.id)}"
@@ -487,13 +466,6 @@
   });
 
   // ── Início ──
-  if (qs.get('previa') === '1') {
-    if (!PREVIA) { $('v-semservidor').querySelector('h1').textContent = 'Pré-visualização indisponível';
-      $('v-semservidor').querySelector('p').textContent = 'Abra pelo botão "Ver como o aluno" no DiárioProf, neste mesmo navegador.'; tela('v-semservidor'); return; }
-    $('previa').hidden = false;
-    ls.chaves('pos_').filter(k => k.endsWith('|0000000000')).forEach(k => ls.del(k));   // começa sempre limpa
-    entrar('0000000000', 'PREVIA', false); return;
-  }
   if (!API) { tela('v-semservidor'); return; }
   const salvo = ls.get('pos_cred');
   if (linkM && linkC) entrar(linkM, linkC, true);
