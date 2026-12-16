@@ -5519,9 +5519,18 @@ function renderPosAvaliacao() {
     <p style="font-size:.82rem;margin-top:10px"><b>${pr.questoes.length} questões</b> · nota de 0 a 10, peso igual · um envio por aluno · ${_esc(_posEstado(pr))}</p>
     <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px">
       <button class="btn btn-primary btn-sm" onclick="posPublicar()">☁ Publicar no servidor</button>
+      <button class="btn btn-ghost btn-sm" onclick="posVerComoAluno()">👁 Ver como o aluno</button>
       <span style="font-size:.78rem;color:${mudou ? 'var(--warn)' : 'var(--accent2)'}">${pub ? (mudou ? `⚠ Há alterações não publicadas (última publicação: ${new Date(pub.em).toLocaleString('pt-BR')}).` : `✓ Publicada em ${new Date(pub.em).toLocaleString('pt-BR')}.`) : 'Ainda não publicada.'}</span></div>
     <div id="pos-pub-log" style="font-size:.8rem;margin-top:8px"></div>
     <div style="margin-top:12px">${pr.questoes.map(_posQuestaoHTML).join('')}</div>`;
+}
+
+// Pré-visualização: abre o portal com esta avaliação, corrigida no próprio navegador (nada vai ao servidor)
+function posVerComoAluno() {
+  const pr = posDados(posAtual).prova; if (!pr) return;
+  try { localStorage.setItem('pos_previa', JSON.stringify({ disc: posAtual, nome: posDisc(posAtual).nome, prova: pr, em: Date.now() })); }
+  catch (e) { ui.avisar('Não foi possível preparar a pré-visualização: ' + e.message, { titulo: 'Ver como o aluno' }); return; }
+  window.open('pos.html?previa=1', '_blank', 'noopener');
 }
 
 // ── Servidor (Apps Script de avaliações) ──
